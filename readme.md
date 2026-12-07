@@ -452,17 +452,19 @@ Access the interactive API documentation at [http://localhost:3000/api-docs](htt
 
 ## Continuous Integration
 
-This project uses GitHub Actions for automated API/E2E testing and documentation deployment. Tests run automatically on:
+This project uses GitHub Actions for automated API/E2E testing and documentation deployment. The workflow has separate, clearly named **API tests (Docker)** and **Frontend smoke tests (Playwright)** jobs. Tests run automatically on:
 - Push to `main` or `develop` branches
 - Pull requests to `main` or `develop` branches
 
-The CI workflow runs the API suite with the `ci` profile and frontend smoke tests with the `e2e` profile. Both suites upload downloadable HTML reports (`api-test-report` and `frontend-smoke-report`) as workflow artifacts, including when tests fail. Download an artifact from the completed workflow run and open its `index.html` locally.
+The CI workflow runs the API suite with the `ci` profile and frontend smoke tests with the `e2e` profile. On `main`, their HTML reports are published alongside the Swagger documentation on GitHub Pages, including when tests fail:
+- API report: `https://<username>.github.io/<repo>/docs/test-reports/api/api-report.html`
+- Frontend report: `https://<username>.github.io/<repo>/docs/test-reports/frontend/index.html`
 
-Containers and volumes are cleaned up automatically. Swagger documentation is built and deployed to GitHub Pages only on `main`, after both test suites pass.
+Reports are transferred between CI jobs automatically and are not intended to be downloaded from the Actions run. Containers and volumes are cleaned up automatically. Swagger documentation and reports are deployed only from `main`.
 
 This approach ensures consistency between local development and CI environments, as both use the same Docker Compose configuration.
 
-The generated documentation is automatically published to GitHub Pages at `https://<username>.github.io/<repo>/docs/` after successful API and frontend test runs on the main branch.
+The generated documentation and test reports are automatically published to GitHub Pages after API and frontend test runs on the main branch.
 
 You can view the test status in the repository's Actions tab.
 

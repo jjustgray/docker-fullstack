@@ -5,9 +5,9 @@
     "passes": 86,
     "pending": 0,
     "failures": 0,
-    "start": "2026-12-07T14:03:13.877Z",
-    "end": "2026-12-07T14:03:16.926Z",
-    "duration": 3049,
+    "start": "2026-12-07T14:13:08.256Z",
+    "end": "2026-12-07T14:13:11.419Z",
+    "duration": 3163,
     "testsRegistered": 86,
     "passPercent": 100,
     "pendingPercent": 0,
@@ -18,7 +18,7 @@
   },
   "results": [
     {
-      "uuid": "49bb1052-c37d-47b5-a61a-2c2dd3944f6e",
+      "uuid": "0db1d731-b17b-41a8-b9f7-74b05e2e2c9d",
       "title": "",
       "fullFile": "",
       "file": "",
@@ -27,7 +27,7 @@
       "tests": [],
       "suites": [
         {
-          "uuid": "3b63227f-535c-42ed-863d-c04dccc59fbf",
+          "uuid": "a3a52019-8b59-4c28-bc7e-cde4eb445201",
           "title": "Auth API",
           "fullFile": "/app/tests/auth.test.js",
           "file": "/tests/auth.test.js",
@@ -36,7 +36,7 @@
               "title": "\"before all\" hook in \"Auth API\"",
               "fullTitle": "Auth API \"before all\" hook in \"Auth API\"",
               "timedOut": false,
-              "duration": 86,
+              "duration": 83,
               "state": null,
               "speed": null,
               "pass": false,
@@ -45,8 +45,8 @@
               "context": null,
               "code": "// Drop and recreate schema to ensure clean state\nawait db.sequelize.query('DROP SCHEMA IF EXISTS public CASCADE;');\nawait db.sequelize.query('CREATE SCHEMA public;');\nawait db.sequelize.sync({ force: true });",
               "err": {},
-              "uuid": "c3c9255b-2c70-4d46-9515-e37c75fceeda",
-              "parentUUID": "3b63227f-535c-42ed-863d-c04dccc59fbf",
+              "uuid": "e0b02257-d6a7-4a8c-a2f3-6d2add817b83",
+              "parentUUID": "a3a52019-8b59-4c28-bc7e-cde4eb445201",
               "isHook": true,
               "skipped": false
             }
@@ -55,7 +55,7 @@
           "tests": [],
           "suites": [
             {
-              "uuid": "cc0d6fb4-2451-48bd-a734-3da937533f6e",
+              "uuid": "06cdad59-55f5-40a1-b853-c180d74b208f",
               "title": "POST /register",
               "fullFile": "/app/tests/auth.test.js",
               "file": "/tests/auth.test.js",
@@ -66,7 +66,7 @@
                   "title": "should register a new employee",
                   "fullTitle": "Auth API POST /register should register a new employee",
                   "timedOut": false,
-                  "duration": 112,
+                  "duration": 117,
                   "state": "passed",
                   "speed": "slow",
                   "pass": true,
@@ -75,8 +75,8 @@
                   "context": null,
                   "code": "const res = await request(app)\n  .post('/register')\n  .send({\n    email: 'employee@example.com',\n    password: 'password123',\n    firstName: 'John',\n    lastName: 'Doe',\n    middleName: 'Middle',\n    birthDate: '1990-01-01',\n    phone: '+123456789',\n    programmingLanguage: 'JavaScript',\n    secretWord: process.env.SECRET_WORD\n  });\nexpect(res.status).to.equal(201);\nexpect(res.body).to.have.property('userId');",
                   "err": {},
-                  "uuid": "1c9d9c56-39e7-4b50-9685-361cc9de6614",
-                  "parentUUID": "cc0d6fb4-2451-48bd-a734-3da937533f6e",
+                  "uuid": "c72f1375-02fc-4fcd-8df3-23e3d54b7cda",
+                  "parentUUID": "06cdad59-55f5-40a1-b853-c180d74b208f",
                   "isHook": false,
                   "skipped": false
                 },
@@ -93,27 +93,27 @@
                   "context": null,
                   "code": "const res = await request(app)\n  .post('/register')\n  .send({\n    email: 'admin@example.com',\n    password: 'adminpassword',\n    firstName: 'Admin',\n    lastName: 'User',\n    middleName: 'Middle',\n    birthDate: '1980-01-01',\n    phone: '+987654321',\n    programmingLanguage: 'N/A',\n    role: 'admin'\n  });\nexpect(res.status).to.equal(403);\nexpect(res.body).to.have.property('error');",
                   "err": {},
-                  "uuid": "9a8a3cd3-42c5-40b5-9ffd-de16148e7a53",
-                  "parentUUID": "cc0d6fb4-2451-48bd-a734-3da937533f6e",
+                  "uuid": "639f1151-50f4-4b86-8d61-91f336babbeb",
+                  "parentUUID": "06cdad59-55f5-40a1-b853-c180d74b208f",
                   "isHook": false,
                   "skipped": false
                 }
               ],
               "suites": [],
               "passes": [
-                "1c9d9c56-39e7-4b50-9685-361cc9de6614",
-                "9a8a3cd3-42c5-40b5-9ffd-de16148e7a53"
+                "c72f1375-02fc-4fcd-8df3-23e3d54b7cda",
+                "639f1151-50f4-4b86-8d61-91f336babbeb"
               ],
               "failures": [],
               "pending": [],
               "skipped": [],
-              "duration": 116,
+              "duration": 121,
               "root": false,
               "rootEmpty": false,
               "_timeout": 10000
             },
             {
-              "uuid": "d0606106-ea2d-4134-898a-54022cafbf89",
+              "uuid": "8cce8dd6-05a9-4640-8efe-abbb06e9a153",
               "title": "POST /login",
               "fullFile": "/app/tests/auth.test.js",
               "file": "/tests/auth.test.js",
@@ -124,7 +124,7 @@
                   "title": "should login with valid credentials",
                   "fullTitle": "Auth API POST /login should login with valid credentials",
                   "timedOut": false,
-                  "duration": 77,
+                  "duration": 81,
                   "state": "passed",
                   "speed": "slow",
                   "pass": true,
@@ -133,8 +133,8 @@
                   "context": null,
                   "code": "const res = await request(app)\n  .post('/login')\n  .send({\n    email: 'employee@example.com',\n    password: 'password123',\n  });\nexpect(res.status).to.equal(200);\nexpect(res.body).to.have.property('token');",
                   "err": {},
-                  "uuid": "7d1385e5-e5d1-4fb1-9eb6-e7c7005ffeca",
-                  "parentUUID": "d0606106-ea2d-4134-898a-54022cafbf89",
+                  "uuid": "09a7d888-6213-4ab2-acb7-d55bb44a78c8",
+                  "parentUUID": "8cce8dd6-05a9-4640-8efe-abbb06e9a153",
                   "isHook": false,
                   "skipped": false
                 },
@@ -142,30 +142,30 @@
                   "title": "should not login with invalid credentials",
                   "fullTitle": "Auth API POST /login should not login with invalid credentials",
                   "timedOut": false,
-                  "duration": 73,
+                  "duration": 76,
                   "state": "passed",
-                  "speed": "medium",
+                  "speed": "slow",
                   "pass": true,
                   "fail": false,
                   "pending": false,
                   "context": null,
                   "code": "const res = await request(app)\n  .post('/login')\n  .send({\n    email: 'employee@example.com',\n    password: 'wrongpassword'\n  });\nexpect(res.status).to.equal(400);\nexpect(res.body).to.have.property('error');",
                   "err": {},
-                  "uuid": "a2db81fe-e1c0-4506-8851-cfe37e055f12",
-                  "parentUUID": "d0606106-ea2d-4134-898a-54022cafbf89",
+                  "uuid": "617566b0-b253-475d-90f1-7e6a69ec978a",
+                  "parentUUID": "8cce8dd6-05a9-4640-8efe-abbb06e9a153",
                   "isHook": false,
                   "skipped": false
                 }
               ],
               "suites": [],
               "passes": [
-                "7d1385e5-e5d1-4fb1-9eb6-e7c7005ffeca",
-                "a2db81fe-e1c0-4506-8851-cfe37e055f12"
+                "09a7d888-6213-4ab2-acb7-d55bb44a78c8",
+                "617566b0-b253-475d-90f1-7e6a69ec978a"
               ],
               "failures": [],
               "pending": [],
               "skipped": [],
-              "duration": 150,
+              "duration": 157,
               "root": false,
               "rootEmpty": false,
               "_timeout": 10000
@@ -181,7 +181,7 @@
           "_timeout": 10000
         },
         {
-          "uuid": "ce88ad6c-b3ed-4692-a6ed-610dbfbb649f",
+          "uuid": "cb434b3f-c694-4129-9299-77474b562b0a",
           "title": "Bug Fixes Tests",
           "fullFile": "/app/tests/bugfixes.test.js",
           "file": "/tests/bugfixes.test.js",
@@ -190,7 +190,7 @@
               "title": "\"before all\" hook in \"Bug Fixes Tests\"",
               "fullTitle": "Bug Fixes Tests \"before all\" hook in \"Bug Fixes Tests\"",
               "timedOut": false,
-              "duration": 414,
+              "duration": 434,
               "state": null,
               "speed": null,
               "pass": false,
@@ -199,8 +199,8 @@
               "context": null,
               "code": "// Recreate database to ensure clean state\nawait db.sequelize.sync({ force: true });\n// Create admin\nawait request(app)\n  .post('/register')\n  .send({\n    email: 'admin@test.com',\n    password: 'adminpass123',\n    firstName: 'Admin',\n    lastName: 'User',\n    middleName: 'Test',\n    birthDate: '1980-01-01',\n    phone: '+1234567890',\n    programmingLanguage: 'JavaScript',\n    role: 'admin',\n    secretWord: process.env.SECRET_WORD\n  });\nconst adminLogin = await request(app)\n  .post('/login')\n  .send({\n    email: 'admin@test.com',\n    password: 'adminpass123'\n  });\nadminToken = adminLogin.body.token;\n\n// Get admin ID\nconst adminUser = await db.User.findOne({ where: { email: 'admin@test.com' } });\nadminId = adminUser.id;\n// Create employee\nawait request(app)\n  .post('/register')\n  .send({\n    email: 'employee@test.com',\n    password: 'emppass123',\n    firstName: 'John',\n    lastName: 'Doe',\n    middleName: 'Test',\n    birthDate: '1990-01-01',\n    phone: '+1234567891',\n    programmingLanguage: 'Python'\n  });\nconst empLogin = await request(app)\n  .post('/login')\n  .send({\n    email: 'employee@test.com',\n    password: 'emppass123'\n  });\nemployeeToken = empLogin.body.token;\n\n// Get employee ID\nconst empUser = await db.User.findOne({ where: { email: 'employee@test.com' } });\nemployeeId = empUser.id;\n// Create second employee for deletion test\nawait request(app)\n  .post('/register')\n  .send({\n    email: 'employee2@test.com',\n    password: 'emppass123',\n    firstName: 'Jane',\n    lastName: 'Smith',\n    middleName: 'Test',\n    birthDate: '1991-01-01',\n    phone: '+1234567892',\n    programmingLanguage: 'Java'\n  });\n\nconst emp2User = await db.User.findOne({ where: { email: 'employee2@test.com' } });\nemployee2Id = emp2User.id;",
               "err": {},
-              "uuid": "daaac2ff-02b7-4e19-b21d-c1818073205a",
-              "parentUUID": "ce88ad6c-b3ed-4692-a6ed-610dbfbb649f",
+              "uuid": "13818f92-289b-428e-8e75-895353df86bd",
+              "parentUUID": "cb434b3f-c694-4129-9299-77474b562b0a",
               "isHook": true,
               "skipped": false
             }
@@ -209,7 +209,7 @@
           "tests": [],
           "suites": [
             {
-              "uuid": "414635b0-8be7-49f9-afa9-c1d879aa4a3a",
+              "uuid": "c0eb02e7-75d2-463b-9b6b-930b24cfcee2",
               "title": "Bug Fix 1: Field Permission Logic in updateProfile",
               "fullFile": "/app/tests/bugfixes.test.js",
               "file": "/tests/bugfixes.test.js",
@@ -220,7 +220,7 @@
                   "title": "should allow employee to update their own profile fields",
                   "fullTitle": "Bug Fixes Tests Bug Fix 1: Field Permission Logic in updateProfile should allow employee to update their own profile fields",
                   "timedOut": false,
-                  "duration": 20,
+                  "duration": 17,
                   "state": "passed",
                   "speed": "fast",
                   "pass": true,
@@ -229,8 +229,8 @@
                   "context": null,
                   "code": "const res = await request(app)\n  .put(`/users/${employeeId}`)\n  .set('Authorization', `Bearer ${employeeToken}`)\n  .send({\n    firstName: 'UpdatedJohn',\n    phone: '+9999999999',\n    linkedinLink: 'https://linkedin.com/in/johndoe',\n    githubLink: 'https://github.com/johndoe'\n  });\nexpect(res.status).to.equal(200);\nexpect(res.body.user.firstName).to.equal('UpdatedJohn');\nexpect(res.body.user.phone).to.equal('+9999999999');\nexpect(res.body.user.linkedinLink).to.equal('https://linkedin.com/in/johndoe');\nexpect(res.body.user.githubLink).to.equal('https://github.com/johndoe');",
                   "err": {},
-                  "uuid": "8e1ab75f-ab20-46c0-8663-0d4319735438",
-                  "parentUUID": "414635b0-8be7-49f9-afa9-c1d879aa4a3a",
+                  "uuid": "4a4fa965-9b17-4bfc-b798-54db16589453",
+                  "parentUUID": "c0eb02e7-75d2-463b-9b6b-930b24cfcee2",
                   "isHook": false,
                   "skipped": false
                 },
@@ -238,7 +238,7 @@
                   "title": "should reject employee trying to update admin-only fields",
                   "fullTitle": "Bug Fixes Tests Bug Fix 1: Field Permission Logic in updateProfile should reject employee trying to update admin-only fields",
                   "timedOut": false,
-                  "duration": 5,
+                  "duration": 4,
                   "state": "passed",
                   "speed": "fast",
                   "pass": true,
@@ -247,8 +247,8 @@
                   "context": null,
                   "code": "const res = await request(app)\n  .put(`/users/${employeeId}`)\n  .set('Authorization', `Bearer ${employeeToken}`)\n  .send({\n    salary: 50000,\n    role: 'admin'\n  });\nexpect(res.status).to.equal(403);\nexpect(res.body).to.have.property('error');",
                   "err": {},
-                  "uuid": "6bf5e1d8-7f8b-4238-9b8d-2b73ee0f9135",
-                  "parentUUID": "414635b0-8be7-49f9-afa9-c1d879aa4a3a",
+                  "uuid": "46a330d9-6867-4be5-9755-9f81e99f2db3",
+                  "parentUUID": "c0eb02e7-75d2-463b-9b6b-930b24cfcee2",
                   "isHook": false,
                   "skipped": false
                 },
@@ -265,28 +265,28 @@
                   "context": null,
                   "code": "const res = await request(app)\n  .put(`/users/${employeeId}`)\n  .set('Authorization', `Bearer ${adminToken}`)\n  .send({\n    salary: 60000,\n    position: 'Senior Developer',\n    workingHoursPerWeek: 40\n  });\nexpect(res.status).to.equal(200);\nexpect(res.body.user.salary).to.equal(60000);\nexpect(res.body.user.position).to.equal('Senior Developer');\nexpect(res.body.user.workingHoursPerWeek).to.equal(40);",
                   "err": {},
-                  "uuid": "1c7f6870-49f1-49a8-be8e-22db5d16bcc8",
-                  "parentUUID": "414635b0-8be7-49f9-afa9-c1d879aa4a3a",
+                  "uuid": "fb7c48ee-5e9f-4874-9e0e-3bcbbf758d20",
+                  "parentUUID": "c0eb02e7-75d2-463b-9b6b-930b24cfcee2",
                   "isHook": false,
                   "skipped": false
                 }
               ],
               "suites": [],
               "passes": [
-                "8e1ab75f-ab20-46c0-8663-0d4319735438",
-                "6bf5e1d8-7f8b-4238-9b8d-2b73ee0f9135",
-                "1c7f6870-49f1-49a8-be8e-22db5d16bcc8"
+                "4a4fa965-9b17-4bfc-b798-54db16589453",
+                "46a330d9-6867-4be5-9755-9f81e99f2db3",
+                "fb7c48ee-5e9f-4874-9e0e-3bcbbf758d20"
               ],
               "failures": [],
               "pending": [],
               "skipped": [],
-              "duration": 32,
+              "duration": 28,
               "root": false,
               "rootEmpty": false,
               "_timeout": 10000
             },
             {
-              "uuid": "f3df7e3d-f00a-44bb-b2a8-6f0e45da69dc",
+              "uuid": "f1099f01-59a3-449c-89b4-384ec55a133e",
               "title": "Bug Fix 3: Register Field Injection Prevention",
               "fullFile": "/app/tests/bugfixes.test.js",
               "file": "/tests/bugfixes.test.js",
@@ -297,35 +297,35 @@
                   "title": "should not allow salary injection during registration",
                   "fullTitle": "Bug Fixes Tests Bug Fix 3: Register Field Injection Prevention should not allow salary injection during registration",
                   "timedOut": false,
-                  "duration": 74,
+                  "duration": 81,
                   "state": "passed",
-                  "speed": "medium",
+                  "speed": "slow",
                   "pass": true,
                   "fail": false,
                   "pending": false,
                   "context": null,
                   "code": "const res = await request(app)\n  .post('/register')\n  .send({\n    email: 'hacker@test.com',\n    password: 'hackerpass',\n    firstName: 'Hacker',\n    lastName: 'User',\n    middleName: 'Test',\n    birthDate: '1995-01-01',\n    phone: '+1234567893',\n    programmingLanguage: 'Ruby',\n    salary: 999999, // Attempting to inject salary\n    role: 'employee'\n  });\nexpect(res.status).to.equal(201);\n\n// Verify the user was created without the injected salary\nconst user = await db.User.findOne({ where: { email: 'hacker@test.com' } });\nexpect(user.salary).to.not.equal(999999);\nexpect(user.salary).to.equal(400); // Default value from model",
                   "err": {},
-                  "uuid": "625f6b0a-f777-4b75-8bc0-fba6ffcccf88",
-                  "parentUUID": "f3df7e3d-f00a-44bb-b2a8-6f0e45da69dc",
+                  "uuid": "64f0cda0-582f-4cd9-a98a-1af516f4e96e",
+                  "parentUUID": "f1099f01-59a3-449c-89b4-384ec55a133e",
                   "isHook": false,
                   "skipped": false
                 }
               ],
               "suites": [],
               "passes": [
-                "625f6b0a-f777-4b75-8bc0-fba6ffcccf88"
+                "64f0cda0-582f-4cd9-a98a-1af516f4e96e"
               ],
               "failures": [],
               "pending": [],
               "skipped": [],
-              "duration": 74,
+              "duration": 81,
               "root": false,
               "rootEmpty": false,
               "_timeout": 10000
             },
             {
-              "uuid": "9e0d77ac-d4fc-4d31-ac46-935b353deca1",
+              "uuid": "eebbffa2-0fed-4f28-84e9-05df2e7e3b85",
               "title": "Bug Fix 5: sortBy validation with position",
               "fullFile": "/app/tests/bugfixes.test.js",
               "file": "/tests/bugfixes.test.js",
@@ -345,8 +345,8 @@
                   "context": null,
                   "code": "const res = await request(app)\n  .get('/users?sortBy=position&order=ASC')\n  .set('Authorization', `Bearer ${adminToken}`);\nexpect(res.status).to.equal(200);\nexpect(res.body).to.have.property('users');",
                   "err": {},
-                  "uuid": "4534d8d8-a991-472b-a4a3-b13b852c59c3",
-                  "parentUUID": "9e0d77ac-d4fc-4d31-ac46-935b353deca1",
+                  "uuid": "1cfba410-ee96-453b-85e4-c60d644f50e9",
+                  "parentUUID": "eebbffa2-0fed-4f28-84e9-05df2e7e3b85",
                   "isHook": false,
                   "skipped": false
                 },
@@ -354,7 +354,7 @@
                   "title": "should reject invalid sortBy parameter",
                   "fullTitle": "Bug Fixes Tests Bug Fix 5: sortBy validation with position should reject invalid sortBy parameter",
                   "timedOut": false,
-                  "duration": 4,
+                  "duration": 3,
                   "state": "passed",
                   "speed": "fast",
                   "pass": true,
@@ -363,27 +363,27 @@
                   "context": null,
                   "code": "const res = await request(app)\n  .get('/users?sortBy=invalidField')\n  .set('Authorization', `Bearer ${employeeToken}`);\nexpect(res.status).to.equal(400);\nexpect(res.body).to.have.property('errors');",
                   "err": {},
-                  "uuid": "52541c3b-0d81-491a-a9e9-8ea4d6b9c512",
-                  "parentUUID": "9e0d77ac-d4fc-4d31-ac46-935b353deca1",
+                  "uuid": "9c5bdae5-3f71-4aae-814b-b2e92fe8a341",
+                  "parentUUID": "eebbffa2-0fed-4f28-84e9-05df2e7e3b85",
                   "isHook": false,
                   "skipped": false
                 }
               ],
               "suites": [],
               "passes": [
-                "4534d8d8-a991-472b-a4a3-b13b852c59c3",
-                "52541c3b-0d81-491a-a9e9-8ea4d6b9c512"
+                "1cfba410-ee96-453b-85e4-c60d644f50e9",
+                "9c5bdae5-3f71-4aae-814b-b2e92fe8a341"
               ],
               "failures": [],
               "pending": [],
               "skipped": [],
-              "duration": 15,
+              "duration": 14,
               "root": false,
               "rootEmpty": false,
               "_timeout": 10000
             },
             {
-              "uuid": "05e5b6b1-0e50-40e8-90b3-ef34bda42e92",
+              "uuid": "4915bb2d-b588-4efc-8aa6-bed150c8ffb3",
               "title": "Bug Fix 6: User existence check in updateProfile",
               "fullFile": "/app/tests/bugfixes.test.js",
               "file": "/tests/bugfixes.test.js",
@@ -394,7 +394,7 @@
                   "title": "should return 404 when trying to update non-existent user",
                   "fullTitle": "Bug Fixes Tests Bug Fix 6: User existence check in updateProfile should return 404 when trying to update non-existent user",
                   "timedOut": false,
-                  "duration": 4,
+                  "duration": 5,
                   "state": "passed",
                   "speed": "fast",
                   "pass": true,
@@ -403,26 +403,26 @@
                   "context": null,
                   "code": "const res = await request(app)\n  .put('/users/999999')\n  .set('Authorization', `Bearer ${adminToken}`)\n  .send({\n    firstName: 'Updated'\n  });\nexpect(res.status).to.equal(404);\nexpect(res.body).to.have.property('error');",
                   "err": {},
-                  "uuid": "02722079-1499-49f4-9126-83e201a02b2f",
-                  "parentUUID": "05e5b6b1-0e50-40e8-90b3-ef34bda42e92",
+                  "uuid": "a2186a71-44d6-4730-859e-9ef1e9c3dc2e",
+                  "parentUUID": "4915bb2d-b588-4efc-8aa6-bed150c8ffb3",
                   "isHook": false,
                   "skipped": false
                 }
               ],
               "suites": [],
               "passes": [
-                "02722079-1499-49f4-9126-83e201a02b2f"
+                "a2186a71-44d6-4730-859e-9ef1e9c3dc2e"
               ],
               "failures": [],
               "pending": [],
               "skipped": [],
-              "duration": 4,
+              "duration": 5,
               "root": false,
               "rootEmpty": false,
               "_timeout": 10000
             },
             {
-              "uuid": "a003ff85-569a-4741-aecb-35810647bbca",
+              "uuid": "3c9ef7d9-ad2a-499e-a9af-67253b8d996a",
               "title": "Bug Fix 7: Self-deletion prevention",
               "fullFile": "/app/tests/bugfixes.test.js",
               "file": "/tests/bugfixes.test.js",
@@ -433,7 +433,7 @@
                   "title": "should prevent admin from deleting themselves",
                   "fullTitle": "Bug Fixes Tests Bug Fix 7: Self-deletion prevention should prevent admin from deleting themselves",
                   "timedOut": false,
-                  "duration": 4,
+                  "duration": 3,
                   "state": "passed",
                   "speed": "fast",
                   "pass": true,
@@ -442,8 +442,8 @@
                   "context": null,
                   "code": "const res = await request(app)\n  .delete(`/users/${adminId}`)\n  .set('Authorization', `Bearer ${adminToken}`);\nexpect(res.status).to.equal(400);\nexpect(res.body).to.have.property('error');",
                   "err": {},
-                  "uuid": "3df9d6c7-c851-42ef-8342-e55e9bb7619c",
-                  "parentUUID": "a003ff85-569a-4741-aecb-35810647bbca",
+                  "uuid": "5a12f1b7-a22b-46b1-af7a-5c27e8eea22d",
+                  "parentUUID": "3c9ef7d9-ad2a-499e-a9af-67253b8d996a",
                   "isHook": false,
                   "skipped": false
                 },
@@ -460,27 +460,27 @@
                   "context": null,
                   "code": "const res = await request(app)\n  .delete(`/users/${employee2Id}`)\n  .set('Authorization', `Bearer ${adminToken}`);\nexpect(res.status).to.equal(200);\nexpect(res.body).to.have.property('message');",
                   "err": {},
-                  "uuid": "fb3bcf54-10ff-4d4e-b7e6-7eb6fea9aa99",
-                  "parentUUID": "a003ff85-569a-4741-aecb-35810647bbca",
+                  "uuid": "5840f8c0-114e-4e19-b3b6-c538116cf705",
+                  "parentUUID": "3c9ef7d9-ad2a-499e-a9af-67253b8d996a",
                   "isHook": false,
                   "skipped": false
                 }
               ],
               "suites": [],
               "passes": [
-                "3df9d6c7-c851-42ef-8342-e55e9bb7619c",
-                "fb3bcf54-10ff-4d4e-b7e6-7eb6fea9aa99"
+                "5a12f1b7-a22b-46b1-af7a-5c27e8eea22d",
+                "5840f8c0-114e-4e19-b3b6-c538116cf705"
               ],
               "failures": [],
               "pending": [],
               "skipped": [],
-              "duration": 10,
+              "duration": 9,
               "root": false,
               "rootEmpty": false,
               "_timeout": 10000
             },
             {
-              "uuid": "439fc77e-885c-449b-8855-1296816d8f51",
+              "uuid": "497dd7a2-d670-4b41-bafe-9450c4d1faea",
               "title": "Bug Fix 8: Role handling in createEmployee",
               "fullFile": "/app/tests/bugfixes.test.js",
               "file": "/tests/bugfixes.test.js",
@@ -491,7 +491,7 @@
                   "title": "should create employee with default role when role not provided",
                   "fullTitle": "Bug Fixes Tests Bug Fix 8: Role handling in createEmployee should create employee with default role when role not provided",
                   "timedOut": false,
-                  "duration": 78,
+                  "duration": 90,
                   "state": "passed",
                   "speed": "slow",
                   "pass": true,
@@ -500,26 +500,26 @@
                   "context": null,
                   "code": "const res = await request(app)\n  .post('/users')\n  .set('Authorization', `Bearer ${adminToken}`)\n  .send({\n    email: 'newemployee@test.com',\n    password: 'newpass123',\n    firstName: 'New',\n    lastName: 'Employee',\n    middleName: 'Test',\n    birthDate: '1992-01-01',\n    phone: '+1234567894',\n    programmingLanguage: 'Go'\n  });\nexpect(res.status).to.equal(201);\n\nconst user = await db.User.findOne({ where: { email: 'newemployee@test.com' } });\nexpect(user.role).to.equal('employee');",
                   "err": {},
-                  "uuid": "6496c1ca-8596-4a51-97f7-138a2154e74c",
-                  "parentUUID": "439fc77e-885c-449b-8855-1296816d8f51",
+                  "uuid": "e7356875-729c-45cb-9055-14c4f84799bc",
+                  "parentUUID": "497dd7a2-d670-4b41-bafe-9450c4d1faea",
                   "isHook": false,
                   "skipped": false
                 }
               ],
               "suites": [],
               "passes": [
-                "6496c1ca-8596-4a51-97f7-138a2154e74c"
+                "e7356875-729c-45cb-9055-14c4f84799bc"
               ],
               "failures": [],
               "pending": [],
               "skipped": [],
-              "duration": 78,
+              "duration": 90,
               "root": false,
               "rootEmpty": false,
               "_timeout": 10000
             },
             {
-              "uuid": "5ff15d95-028b-4f13-ab59-be0f3148ee15",
+              "uuid": "892d5859-4306-4f18-bb01-14f346d3408b",
               "title": "Bug Fix 9: Password hashing in updateProfile",
               "fullFile": "/app/tests/bugfixes.test.js",
               "file": "/tests/bugfixes.test.js",
@@ -530,7 +530,7 @@
                   "title": "should hash password when admin updates user password",
                   "fullTitle": "Bug Fixes Tests Bug Fix 9: Password hashing in updateProfile should hash password when admin updates user password",
                   "timedOut": false,
-                  "duration": 218,
+                  "duration": 232,
                   "state": "passed",
                   "speed": "slow",
                   "pass": true,
@@ -539,20 +539,20 @@
                   "context": null,
                   "code": "const newPassword = 'newSecurePassword123';\n\nconst updateRes = await request(app)\n  .put(`/users/${employeeId}`)\n  .set('Authorization', `Bearer ${adminToken}`)\n  .send({\n    password: newPassword\n  });\nexpect(updateRes.status).to.equal(200);\n// Verify password is hashed, not stored in plain text\nconst user = await db.User.scope('withPassword').findByPk(employeeId);\nexpect(user.password).to.not.equal(newPassword);\n\n// Verify the hashed password works for login\nconst isValid = await bcrypt.compare(newPassword, user.password);\nexpect(isValid).to.be.true;\n// Verify user can login with new password\nconst loginRes = await request(app)\n  .post('/login')\n  .send({\n    email: 'employee@test.com',\n    password: newPassword\n  });\nexpect(loginRes.status).to.equal(200);\nexpect(loginRes.body).to.have.property('token');",
                   "err": {},
-                  "uuid": "d371430d-f7f8-4960-aa8f-230edd94dec6",
-                  "parentUUID": "5ff15d95-028b-4f13-ab59-be0f3148ee15",
+                  "uuid": "1240d55c-d2b7-4c19-8152-45f5464a65d1",
+                  "parentUUID": "892d5859-4306-4f18-bb01-14f346d3408b",
                   "isHook": false,
                   "skipped": false
                 }
               ],
               "suites": [],
               "passes": [
-                "d371430d-f7f8-4960-aa8f-230edd94dec6"
+                "1240d55c-d2b7-4c19-8152-45f5464a65d1"
               ],
               "failures": [],
               "pending": [],
               "skipped": [],
-              "duration": 218,
+              "duration": 232,
               "root": false,
               "rootEmpty": false,
               "_timeout": 10000
@@ -568,7 +568,7 @@
           "_timeout": 10000
         },
         {
-          "uuid": "881944ac-598a-48d2-8449-1b00e352af6d",
+          "uuid": "097d9b44-d70b-4c13-b5f3-1306a9b0394c",
           "title": "Edge Cases Tests",
           "fullFile": "/app/tests/edge-cases.test.js",
           "file": "/tests/edge-cases.test.js",
@@ -577,7 +577,7 @@
               "title": "\"before all\" hook in \"Edge Cases Tests\"",
               "fullTitle": "Edge Cases Tests \"before all\" hook in \"Edge Cases Tests\"",
               "timedOut": false,
-              "duration": 342,
+              "duration": 372,
               "state": null,
               "speed": null,
               "pass": false,
@@ -586,8 +586,8 @@
               "context": null,
               "code": "// Recreate database to ensure clean state\nawait db.sequelize.sync({ force: true });\n// Create admin\nawait request(app)\n  .post('/register')\n  .send({\n    email: 'admin@test.com',\n    password: 'adminpass123',\n    firstName: 'Admin',\n    lastName: 'User',\n    middleName: 'Test',\n    birthDate: '1980-01-01',\n    phone: '+1234567890',\n    programmingLanguage: 'JavaScript',\n    role: 'admin',\n    secretWord: process.env.SECRET_WORD\n  });\nconst adminLogin = await request(app)\n  .post('/login')\n  .send({\n    email: 'admin@test.com',\n    password: 'adminpass123'\n  });\nadminToken = adminLogin.body.token;\n\n// Get admin ID\nconst adminUser = await db.User.findOne({ where: { email: 'admin@test.com' } });\nadminId = adminUser.id;\n// Create employee\nawait request(app)\n  .post('/register')\n  .send({\n    email: 'employee@test.com',\n    password: 'emppass123',\n    firstName: 'John',\n    lastName: 'Doe',\n    middleName: 'Test',\n    birthDate: '1990-01-01',\n    phone: '+1234567891',\n    programmingLanguage: 'Python'\n  });\nconst empLogin = await request(app)\n  .post('/login')\n  .send({\n    email: 'employee@test.com',\n    password: 'emppass123'\n  });\nemployeeToken = empLogin.body.token;\n\n// Get employee ID\nconst empUser = await db.User.findOne({ where: { email: 'employee@test.com' } });\nemployeeId = empUser.id;\n// Create a project\nconst projectRes = await request(app)\n  .post('/projects')\n  .set('Authorization', `Bearer ${adminToken}`)\n  .send({\n    name: 'Test Project',\n    description: 'Test project description for edge cases',\n    wage: 5000,\n    active: true\n  });\nprojectId = projectRes.body.project.id;",
               "err": {},
-              "uuid": "ebbf6971-91a5-4fdd-960c-3939d797a775",
-              "parentUUID": "881944ac-598a-48d2-8449-1b00e352af6d",
+              "uuid": "e4d0391d-9ceb-4cd7-98f6-6ed643ec06ea",
+              "parentUUID": "097d9b44-d70b-4c13-b5f3-1306a9b0394c",
               "isHook": true,
               "skipped": false
             }
@@ -596,7 +596,7 @@
           "tests": [],
           "suites": [
             {
-              "uuid": "10374a04-90fe-4425-99d7-0f3910ff4844",
+              "uuid": "6bdeb23a-7ca5-4951-8c8c-8c731664f9a7",
               "title": "Edge Case 1: Email Case Insensitivity",
               "fullFile": "/app/tests/edge-cases.test.js",
               "file": "/tests/edge-cases.test.js",
@@ -607,17 +607,17 @@
                   "title": "should login with email in different case",
                   "fullTitle": "Edge Cases Tests Edge Case 1: Email Case Insensitivity should login with email in different case",
                   "timedOut": false,
-                  "duration": 74,
+                  "duration": 77,
                   "state": "passed",
-                  "speed": "medium",
+                  "speed": "slow",
                   "pass": true,
                   "fail": false,
                   "pending": false,
                   "context": null,
                   "code": "const res = await request(app)\n  .post('/login')\n  .send({\n    email: 'ADMIN@TEST.COM',\n    password: 'adminpass123'\n  });\nexpect(res.status).to.equal(200);\nexpect(res.body).to.have.property('token');",
                   "err": {},
-                  "uuid": "76c4843c-8b9a-42f5-b0ee-15d8dc7702a4",
-                  "parentUUID": "10374a04-90fe-4425-99d7-0f3910ff4844",
+                  "uuid": "3da43c52-97ca-4da1-8be7-425f6a62dd34",
+                  "parentUUID": "6bdeb23a-7ca5-4951-8c8c-8c731664f9a7",
                   "isHook": false,
                   "skipped": false
                 },
@@ -625,7 +625,7 @@
                   "title": "should reject duplicate email with different case during registration",
                   "fullTitle": "Edge Cases Tests Edge Case 1: Email Case Insensitivity should reject duplicate email with different case during registration",
                   "timedOut": false,
-                  "duration": 4,
+                  "duration": 3,
                   "state": "passed",
                   "speed": "fast",
                   "pass": true,
@@ -634,8 +634,8 @@
                   "context": null,
                   "code": "const res = await request(app)\n  .post('/register')\n  .send({\n    email: 'EMPLOYEE@TEST.COM',\n    password: 'newpass123',\n    firstName: 'Jane',\n    lastName: 'Doe',\n    middleName: 'Test',\n    birthDate: '1992-01-01',\n    phone: '+1234567892',\n    programmingLanguage: 'Ruby'\n  });\nexpect(res.status).to.equal(400);\nexpect(res.body).to.have.property('error');",
                   "err": {},
-                  "uuid": "8a933fec-aaf2-427a-b782-da6694f6f8e0",
-                  "parentUUID": "10374a04-90fe-4425-99d7-0f3910ff4844",
+                  "uuid": "de0190e7-e870-4418-acf7-2f6f869545fa",
+                  "parentUUID": "6bdeb23a-7ca5-4951-8c8c-8c731664f9a7",
                   "isHook": false,
                   "skipped": false
                 },
@@ -643,7 +643,7 @@
                   "title": "should reject duplicate email with different case during employee creation",
                   "fullTitle": "Edge Cases Tests Edge Case 1: Email Case Insensitivity should reject duplicate email with different case during employee creation",
                   "timedOut": false,
-                  "duration": 4,
+                  "duration": 5,
                   "state": "passed",
                   "speed": "fast",
                   "pass": true,
@@ -652,28 +652,28 @@
                   "context": null,
                   "code": "const res = await request(app)\n  .post('/users')\n  .set('Authorization', `Bearer ${adminToken}`)\n  .send({\n    email: 'ADMIN@TEST.COM',\n    password: 'newpass123',\n    firstName: 'Another',\n    lastName: 'Admin',\n    middleName: 'Test',\n    birthDate: '1985-01-01',\n    phone: '+1234567893',\n    programmingLanguage: 'Go'\n  });\nexpect(res.status).to.equal(400);\nexpect(res.body).to.have.property('error');",
                   "err": {},
-                  "uuid": "c6b3290e-050f-41a0-a431-3c72c468dfc2",
-                  "parentUUID": "10374a04-90fe-4425-99d7-0f3910ff4844",
+                  "uuid": "f150e60e-8b6a-45d5-aa53-14ff63313c3c",
+                  "parentUUID": "6bdeb23a-7ca5-4951-8c8c-8c731664f9a7",
                   "isHook": false,
                   "skipped": false
                 }
               ],
               "suites": [],
               "passes": [
-                "76c4843c-8b9a-42f5-b0ee-15d8dc7702a4",
-                "8a933fec-aaf2-427a-b782-da6694f6f8e0",
-                "c6b3290e-050f-41a0-a431-3c72c468dfc2"
+                "3da43c52-97ca-4da1-8be7-425f6a62dd34",
+                "de0190e7-e870-4418-acf7-2f6f869545fa",
+                "f150e60e-8b6a-45d5-aa53-14ff63313c3c"
               ],
               "failures": [],
               "pending": [],
               "skipped": [],
-              "duration": 82,
+              "duration": 85,
               "root": false,
               "rootEmpty": false,
               "_timeout": 10000
             },
             {
-              "uuid": "ba59cb25-c99d-4eba-b483-a321516b426e",
+              "uuid": "c6e74f24-287b-45c7-b574-3576683d3b3d",
               "title": "Edge Case 2: JWT Token Expiration Handling",
               "fullFile": "/app/tests/edge-cases.test.js",
               "file": "/tests/edge-cases.test.js",
@@ -693,8 +693,8 @@
                   "context": null,
                   "code": "// Create an expired token\nconst expiredToken = jwt.sign(\n  { userId: adminId, role: 'admin' },\n  config.jwtSecret,\n  { expiresIn: '-1h' } // Already expired\n);\nconst res = await request(app)\n  .get('/users')\n  .set('Authorization', `Bearer ${expiredToken}`);\nexpect(res.status).to.equal(401);\nexpect(res.body.error).to.include('истек');",
                   "err": {},
-                  "uuid": "26d24d33-e7fb-4f7a-8928-2f45874d27da",
-                  "parentUUID": "ba59cb25-c99d-4eba-b483-a321516b426e",
+                  "uuid": "6e201541-da12-42e9-860c-15c817baf781",
+                  "parentUUID": "c6e74f24-287b-45c7-b574-3576683d3b3d",
                   "isHook": false,
                   "skipped": false
                 },
@@ -711,16 +711,16 @@
                   "context": null,
                   "code": "const res = await request(app)\n  .get('/users')\n  .set('Authorization', `Bearer invalid.token.here`);\nexpect(res.status).to.equal(403);\nexpect(res.body).to.have.property('error');",
                   "err": {},
-                  "uuid": "a2ed1049-9e8a-4590-ad9e-03e9492d0765",
-                  "parentUUID": "ba59cb25-c99d-4eba-b483-a321516b426e",
+                  "uuid": "7bf29422-de5d-48f3-8ea9-ea97a344f1d4",
+                  "parentUUID": "c6e74f24-287b-45c7-b574-3576683d3b3d",
                   "isHook": false,
                   "skipped": false
                 }
               ],
               "suites": [],
               "passes": [
-                "26d24d33-e7fb-4f7a-8928-2f45874d27da",
-                "a2ed1049-9e8a-4590-ad9e-03e9492d0765"
+                "6e201541-da12-42e9-860c-15c817baf781",
+                "7bf29422-de5d-48f3-8ea9-ea97a344f1d4"
               ],
               "failures": [],
               "pending": [],
@@ -731,7 +731,7 @@
               "_timeout": 10000
             },
             {
-              "uuid": "c3a33c19-0142-4e31-8fcb-14b36665e63a",
+              "uuid": "470c1021-8ff1-455e-961d-9e977e0fb9fc",
               "title": "Edge Case 3: Pagination Edge Cases",
               "fullFile": "/app/tests/edge-cases.test.js",
               "file": "/tests/edge-cases.test.js",
@@ -742,7 +742,7 @@
                   "title": "should reject negative page number with validation error",
                   "fullTitle": "Edge Cases Tests Edge Case 3: Pagination Edge Cases should reject negative page number with validation error",
                   "timedOut": false,
-                  "duration": 3,
+                  "duration": 4,
                   "state": "passed",
                   "speed": "fast",
                   "pass": true,
@@ -751,8 +751,8 @@
                   "context": null,
                   "code": "const res = await request(app)\n  .get('/users?page=-5')\n  .set('Authorization', `Bearer ${adminToken}`);\nexpect(res.status).to.equal(400);\nexpect(res.body).to.have.property('errors');",
                   "err": {},
-                  "uuid": "ff7852b9-2f26-4d1a-9a66-ba5434d909b8",
-                  "parentUUID": "c3a33c19-0142-4e31-8fcb-14b36665e63a",
+                  "uuid": "e19402e1-8dfc-4f28-8137-f16ed7b5cfe7",
+                  "parentUUID": "470c1021-8ff1-455e-961d-9e977e0fb9fc",
                   "isHook": false,
                   "skipped": false
                 },
@@ -760,7 +760,7 @@
                   "title": "should reject zero page number with validation error",
                   "fullTitle": "Edge Cases Tests Edge Case 3: Pagination Edge Cases should reject zero page number with validation error",
                   "timedOut": false,
-                  "duration": 3,
+                  "duration": 4,
                   "state": "passed",
                   "speed": "fast",
                   "pass": true,
@@ -769,8 +769,8 @@
                   "context": null,
                   "code": "const res = await request(app)\n  .get('/users?page=0')\n  .set('Authorization', `Bearer ${adminToken}`);\nexpect(res.status).to.equal(400);\nexpect(res.body).to.have.property('errors');",
                   "err": {},
-                  "uuid": "7b7f7d1b-4172-4851-86a1-ad86ee746e53",
-                  "parentUUID": "c3a33c19-0142-4e31-8fcb-14b36665e63a",
+                  "uuid": "fab1a86e-e8fd-4ae5-bea0-01d6fc7f6892",
+                  "parentUUID": "470c1021-8ff1-455e-961d-9e977e0fb9fc",
                   "isHook": false,
                   "skipped": false
                 },
@@ -787,8 +787,8 @@
                   "context": null,
                   "code": "const res = await request(app)\n  .get('/users?limit=-10')\n  .set('Authorization', `Bearer ${adminToken}`);\nexpect(res.status).to.equal(400);\nexpect(res.body).to.have.property('errors');",
                   "err": {},
-                  "uuid": "34a5364f-ca00-4dc9-bef4-9819ac23b224",
-                  "parentUUID": "c3a33c19-0142-4e31-8fcb-14b36665e63a",
+                  "uuid": "aab1af8f-7001-485d-ab06-bef8947dcd9d",
+                  "parentUUID": "470c1021-8ff1-455e-961d-9e977e0fb9fc",
                   "isHook": false,
                   "skipped": false
                 },
@@ -805,8 +805,8 @@
                   "context": null,
                   "code": "const res = await request(app)\n  .get('/projects?limit=1000')\n  .set('Authorization', `Bearer ${adminToken}`);\nexpect(res.status).to.equal(400);\nexpect(res.body).to.have.property('errors');",
                   "err": {},
-                  "uuid": "8357fd93-d412-4296-840c-87d907e9c636",
-                  "parentUUID": "c3a33c19-0142-4e31-8fcb-14b36665e63a",
+                  "uuid": "c16618f2-c85a-4e8b-ad7c-016445e29eca",
+                  "parentUUID": "470c1021-8ff1-455e-961d-9e977e0fb9fc",
                   "isHook": false,
                   "skipped": false
                 },
@@ -814,7 +814,7 @@
                   "title": "should reject non-integer page values with validation error",
                   "fullTitle": "Edge Cases Tests Edge Case 3: Pagination Edge Cases should reject non-integer page values with validation error",
                   "timedOut": false,
-                  "duration": 4,
+                  "duration": 3,
                   "state": "passed",
                   "speed": "fast",
                   "pass": true,
@@ -823,30 +823,30 @@
                   "context": null,
                   "code": "const res = await request(app)\n  .get('/users?page=abc')\n  .set('Authorization', `Bearer ${adminToken}`);\nexpect(res.status).to.equal(400);\nexpect(res.body).to.have.property('errors');",
                   "err": {},
-                  "uuid": "595eb44a-9fea-44a8-b91a-f4d7e75710b9",
-                  "parentUUID": "c3a33c19-0142-4e31-8fcb-14b36665e63a",
+                  "uuid": "324e7f4f-0ef5-4aa1-a48a-fcdc7df87c24",
+                  "parentUUID": "470c1021-8ff1-455e-961d-9e977e0fb9fc",
                   "isHook": false,
                   "skipped": false
                 }
               ],
               "suites": [],
               "passes": [
-                "ff7852b9-2f26-4d1a-9a66-ba5434d909b8",
-                "7b7f7d1b-4172-4851-86a1-ad86ee746e53",
-                "34a5364f-ca00-4dc9-bef4-9819ac23b224",
-                "8357fd93-d412-4296-840c-87d907e9c636",
-                "595eb44a-9fea-44a8-b91a-f4d7e75710b9"
+                "e19402e1-8dfc-4f28-8137-f16ed7b5cfe7",
+                "fab1a86e-e8fd-4ae5-bea0-01d6fc7f6892",
+                "aab1af8f-7001-485d-ab06-bef8947dcd9d",
+                "c16618f2-c85a-4e8b-ad7c-016445e29eca",
+                "324e7f4f-0ef5-4aa1-a48a-fcdc7df87c24"
               ],
               "failures": [],
               "pending": [],
               "skipped": [],
-              "duration": 16,
+              "duration": 17,
               "root": false,
               "rootEmpty": false,
               "_timeout": 10000
             },
             {
-              "uuid": "aac5b11b-a3db-4d0c-b4af-694a93608f79",
+              "uuid": "ad86e266-554e-49c8-80b3-468d7549a11b",
               "title": "Edge Case 4: VacationDates Array Handling",
               "fullFile": "/app/tests/edge-cases.test.js",
               "file": "/tests/edge-cases.test.js",
@@ -866,8 +866,8 @@
                   "context": null,
                   "code": "const res = await request(app)\n  .put(`/users/${employeeId}`)\n  .set('Authorization', `Bearer ${adminToken}`)\n  .send({\n    vacationDates: '2024-12-25'\n  });\nexpect(res.status).to.equal(200);\nexpect(res.body.user.vacationDates).to.be.an('array');\nexpect(res.body.user.vacationDates).to.have.lengthOf(1);",
                   "err": {},
-                  "uuid": "addf2fd0-a254-4f13-9a53-d5b325e8f8c7",
-                  "parentUUID": "aac5b11b-a3db-4d0c-b4af-694a93608f79",
+                  "uuid": "76bc3eb0-74e7-4fe5-b3f4-5e3c3da5d00d",
+                  "parentUUID": "ad86e266-554e-49c8-80b3-468d7549a11b",
                   "isHook": false,
                   "skipped": false
                 },
@@ -875,7 +875,7 @@
                   "title": "should handle array of vacationDates correctly",
                   "fullTitle": "Edge Cases Tests Edge Case 4: VacationDates Array Handling should handle array of vacationDates correctly",
                   "timedOut": false,
-                  "duration": 6,
+                  "duration": 7,
                   "state": "passed",
                   "speed": "fast",
                   "pass": true,
@@ -884,27 +884,27 @@
                   "context": null,
                   "code": "const res = await request(app)\n  .put(`/users/${employeeId}`)\n  .set('Authorization', `Bearer ${adminToken}`)\n  .send({\n    vacationDates: ['2024-12-25', '2024-12-26']\n  });\nexpect(res.status).to.equal(200);\nexpect(res.body.user.vacationDates).to.be.an('array');\nexpect(res.body.user.vacationDates).to.have.lengthOf(2);",
                   "err": {},
-                  "uuid": "990f0404-65d0-4cc4-ae49-2ac44856da29",
-                  "parentUUID": "aac5b11b-a3db-4d0c-b4af-694a93608f79",
+                  "uuid": "e0a97788-4a30-4148-abe7-c87462d3e42e",
+                  "parentUUID": "ad86e266-554e-49c8-80b3-468d7549a11b",
                   "isHook": false,
                   "skipped": false
                 }
               ],
               "suites": [],
               "passes": [
-                "addf2fd0-a254-4f13-9a53-d5b325e8f8c7",
-                "990f0404-65d0-4cc4-ae49-2ac44856da29"
+                "76bc3eb0-74e7-4fe5-b3f4-5e3c3da5d00d",
+                "e0a97788-4a30-4148-abe7-c87462d3e42e"
               ],
               "failures": [],
               "pending": [],
               "skipped": [],
-              "duration": 13,
+              "duration": 14,
               "root": false,
               "rootEmpty": false,
               "_timeout": 10000
             },
             {
-              "uuid": "b6b452cd-d82c-4106-b898-dc941076bb40",
+              "uuid": "78abb3a8-9f4e-4439-a5d2-932070410764",
               "title": "Edge Case 5: Project Employee Management Validation",
               "fullFile": "/app/tests/edge-cases.test.js",
               "file": "/tests/edge-cases.test.js",
@@ -915,7 +915,7 @@
                   "title": "should validate employeeId in addEmployee endpoint",
                   "fullTitle": "Edge Cases Tests Edge Case 5: Project Employee Management Validation should validate employeeId in addEmployee endpoint",
                   "timedOut": false,
-                  "duration": 4,
+                  "duration": 3,
                   "state": "passed",
                   "speed": "fast",
                   "pass": true,
@@ -924,8 +924,8 @@
                   "context": null,
                   "code": "const res = await request(app)\n  .post(`/projects/${projectId}/employee`)\n  .set('Authorization', `Bearer ${adminToken}`)\n  .send({\n    employeeId: 'invalid'\n  });\nexpect(res.status).to.equal(400);\nexpect(res.body).to.have.property('errors');",
                   "err": {},
-                  "uuid": "f4a48455-bcec-4c2d-aa79-08ec46ef20e7",
-                  "parentUUID": "b6b452cd-d82c-4106-b898-dc941076bb40",
+                  "uuid": "60398209-a6aa-4aba-bb29-7751fe5f0697",
+                  "parentUUID": "78abb3a8-9f4e-4439-a5d2-932070410764",
                   "isHook": false,
                   "skipped": false
                 },
@@ -942,8 +942,8 @@
                   "context": null,
                   "code": "const res = await request(app)\n  .post(`/projects/${projectId}/employee`)\n  .set('Authorization', `Bearer ${adminToken}`)\n  .send({\n    employeeId: -5\n  });\nexpect(res.status).to.equal(400);\nexpect(res.body).to.have.property('errors');",
                   "err": {},
-                  "uuid": "064090d9-8202-45c1-9259-7ee9c8239ad7",
-                  "parentUUID": "b6b452cd-d82c-4106-b898-dc941076bb40",
+                  "uuid": "0300344f-ed6a-499a-a21a-c0657eb25db0",
+                  "parentUUID": "78abb3a8-9f4e-4439-a5d2-932070410764",
                   "isHook": false,
                   "skipped": false
                 },
@@ -960,8 +960,8 @@
                   "context": null,
                   "code": "const res = await request(app)\n  .post(`/projects/${projectId}/employee`)\n  .set('Authorization', `Bearer ${adminToken}`)\n  .send({\n    employeeId: 0\n  });\nexpect(res.status).to.equal(400);\nexpect(res.body).to.have.property('errors');",
                   "err": {},
-                  "uuid": "7a3d0cbe-ff0e-4b05-aa46-4fd3688cc61b",
-                  "parentUUID": "b6b452cd-d82c-4106-b898-dc941076bb40",
+                  "uuid": "e8330be9-24cc-4f94-b511-4dcffe204f17",
+                  "parentUUID": "78abb3a8-9f4e-4439-a5d2-932070410764",
                   "isHook": false,
                   "skipped": false
                 },
@@ -969,7 +969,7 @@
                   "title": "should successfully add valid employee to project",
                   "fullTitle": "Edge Cases Tests Edge Case 5: Project Employee Management Validation should successfully add valid employee to project",
                   "timedOut": false,
-                  "duration": 18,
+                  "duration": 7,
                   "state": "passed",
                   "speed": "fast",
                   "pass": true,
@@ -978,29 +978,29 @@
                   "context": null,
                   "code": "const res = await request(app)\n  .post(`/projects/${projectId}/employee`)\n  .set('Authorization', `Bearer ${adminToken}`)\n  .send({\n    employeeId: employeeId\n  });\nexpect(res.status).to.equal(200);\nexpect(res.body).to.have.property('message');",
                   "err": {},
-                  "uuid": "885ad552-159d-4219-ba84-28e59033406a",
-                  "parentUUID": "b6b452cd-d82c-4106-b898-dc941076bb40",
+                  "uuid": "754842f3-835c-4e37-bf70-71138389a867",
+                  "parentUUID": "78abb3a8-9f4e-4439-a5d2-932070410764",
                   "isHook": false,
                   "skipped": false
                 }
               ],
               "suites": [],
               "passes": [
-                "f4a48455-bcec-4c2d-aa79-08ec46ef20e7",
-                "064090d9-8202-45c1-9259-7ee9c8239ad7",
-                "7a3d0cbe-ff0e-4b05-aa46-4fd3688cc61b",
-                "885ad552-159d-4219-ba84-28e59033406a"
+                "60398209-a6aa-4aba-bb29-7751fe5f0697",
+                "0300344f-ed6a-499a-a21a-c0657eb25db0",
+                "e8330be9-24cc-4f94-b511-4dcffe204f17",
+                "754842f3-835c-4e37-bf70-71138389a867"
               ],
               "failures": [],
               "pending": [],
               "skipped": [],
-              "duration": 28,
+              "duration": 16,
               "root": false,
               "rootEmpty": false,
               "_timeout": 10000
             },
             {
-              "uuid": "33c609b2-43c7-4bcc-91ac-91da8d3e293e",
+              "uuid": "9ba15b28-30ae-4c84-b91b-f2af316df7b5",
               "title": "Edge Case 6: Notification Pagination Validation",
               "fullFile": "/app/tests/edge-cases.test.js",
               "file": "/tests/edge-cases.test.js",
@@ -1020,8 +1020,8 @@
                   "context": null,
                   "code": "const res = await request(app)\n  .get('/notifications?page=invalid')\n  .set('Authorization', `Bearer ${adminToken}`);\nexpect(res.status).to.equal(400);\nexpect(res.body).to.have.property('errors');",
                   "err": {},
-                  "uuid": "75f27803-713e-481b-849c-b8f6541717cc",
-                  "parentUUID": "33c609b2-43c7-4bcc-91ac-91da8d3e293e",
+                  "uuid": "3eafaa00-61ee-44dc-b1c9-8ca18a04990e",
+                  "parentUUID": "9ba15b28-30ae-4c84-b91b-f2af316df7b5",
                   "isHook": false,
                   "skipped": false
                 },
@@ -1029,7 +1029,7 @@
                   "title": "should validate limit parameter for notifications",
                   "fullTitle": "Edge Cases Tests Edge Case 6: Notification Pagination Validation should validate limit parameter for notifications",
                   "timedOut": false,
-                  "duration": 3,
+                  "duration": 2,
                   "state": "passed",
                   "speed": "fast",
                   "pass": true,
@@ -1038,8 +1038,8 @@
                   "context": null,
                   "code": "const res = await request(app)\n  .get('/notifications?limit=999')\n  .set('Authorization', `Bearer ${adminToken}`);\nexpect(res.status).to.equal(400);\nexpect(res.body).to.have.property('errors');",
                   "err": {},
-                  "uuid": "3d949ae0-9545-4788-b91e-90b1ed2ace81",
-                  "parentUUID": "33c609b2-43c7-4bcc-91ac-91da8d3e293e",
+                  "uuid": "e88f2042-eb92-45ef-9831-3e94eb7d7b0e",
+                  "parentUUID": "9ba15b28-30ae-4c84-b91b-f2af316df7b5",
                   "isHook": false,
                   "skipped": false
                 },
@@ -1047,7 +1047,7 @@
                   "title": "should validate sortBy parameter for notifications",
                   "fullTitle": "Edge Cases Tests Edge Case 6: Notification Pagination Validation should validate sortBy parameter for notifications",
                   "timedOut": false,
-                  "duration": 3,
+                  "duration": 2,
                   "state": "passed",
                   "speed": "fast",
                   "pass": true,
@@ -1056,28 +1056,28 @@
                   "context": null,
                   "code": "const res = await request(app)\n  .get('/notifications?sortBy=invalidField')\n  .set('Authorization', `Bearer ${adminToken}`);\nexpect(res.status).to.equal(400);\nexpect(res.body).to.have.property('errors');",
                   "err": {},
-                  "uuid": "50a54362-6e7c-4745-97ba-5f8ab26963e8",
-                  "parentUUID": "33c609b2-43c7-4bcc-91ac-91da8d3e293e",
+                  "uuid": "d051215b-148a-465a-a800-2e29d7bc2eae",
+                  "parentUUID": "9ba15b28-30ae-4c84-b91b-f2af316df7b5",
                   "isHook": false,
                   "skipped": false
                 }
               ],
               "suites": [],
               "passes": [
-                "75f27803-713e-481b-849c-b8f6541717cc",
-                "3d949ae0-9545-4788-b91e-90b1ed2ace81",
-                "50a54362-6e7c-4745-97ba-5f8ab26963e8"
+                "3eafaa00-61ee-44dc-b1c9-8ca18a04990e",
+                "e88f2042-eb92-45ef-9831-3e94eb7d7b0e",
+                "d051215b-148a-465a-a800-2e29d7bc2eae"
               ],
               "failures": [],
               "pending": [],
               "skipped": [],
-              "duration": 9,
+              "duration": 7,
               "root": false,
               "rootEmpty": false,
               "_timeout": 10000
             },
             {
-              "uuid": "c1806449-59db-4994-a0fa-4059be7d3f50",
+              "uuid": "c264526a-733e-4a5a-9091-efd5dac842d8",
               "title": "Edge Case 7: Project Employees Endpoint",
               "fullFile": "/app/tests/edge-cases.test.js",
               "file": "/tests/edge-cases.test.js",
@@ -1097,8 +1097,8 @@
                   "context": null,
                   "code": "const res = await request(app)\n  .get(`/projects/${projectId}/employees`)\n  .set('Authorization', `Bearer ${adminToken}`);\nexpect(res.status).to.equal(200);\nexpect(res.body).to.have.property('employees');\nexpect(res.body.employees).to.be.an('array');",
                   "err": {},
-                  "uuid": "d9e62ff3-045d-4fbb-8e1d-017251e6d7dd",
-                  "parentUUID": "c1806449-59db-4994-a0fa-4059be7d3f50",
+                  "uuid": "ce67722d-e4ea-465d-af0f-2288bf2e5df7",
+                  "parentUUID": "c264526a-733e-4a5a-9091-efd5dac842d8",
                   "isHook": false,
                   "skipped": false
                 },
@@ -1115,8 +1115,8 @@
                   "context": null,
                   "code": "const res = await request(app)\n  .get('/projects/99999/employees')\n  .set('Authorization', `Bearer ${adminToken}`);\nexpect(res.status).to.equal(404);",
                   "err": {},
-                  "uuid": "ae14d6e8-8bd5-4d55-98e2-750c4a42fe82",
-                  "parentUUID": "c1806449-59db-4994-a0fa-4059be7d3f50",
+                  "uuid": "6cb3482b-a6c8-4d53-a814-e101bd7518e0",
+                  "parentUUID": "c264526a-733e-4a5a-9091-efd5dac842d8",
                   "isHook": false,
                   "skipped": false
                 },
@@ -1133,17 +1133,17 @@
                   "context": null,
                   "code": "const res = await request(app)\n  .get(`/projects/${projectId}/employees`)\n  .set('Authorization', `Bearer ${employeeToken}`);\nexpect(res.status).to.equal(200);\nif (res.body.employees.length > 0) {\n  expect(res.body.employees[0]).to.not.have.property('salary');\n}",
                   "err": {},
-                  "uuid": "25b22995-fb4f-49b3-a601-7636a379f63a",
-                  "parentUUID": "c1806449-59db-4994-a0fa-4059be7d3f50",
+                  "uuid": "26447563-76c0-4b9e-bf6d-8ae1d7f3f4d5",
+                  "parentUUID": "c264526a-733e-4a5a-9091-efd5dac842d8",
                   "isHook": false,
                   "skipped": false
                 }
               ],
               "suites": [],
               "passes": [
-                "d9e62ff3-045d-4fbb-8e1d-017251e6d7dd",
-                "ae14d6e8-8bd5-4d55-98e2-750c4a42fe82",
-                "25b22995-fb4f-49b3-a601-7636a379f63a"
+                "ce67722d-e4ea-465d-af0f-2288bf2e5df7",
+                "6cb3482b-a6c8-4d53-a814-e101bd7518e0",
+                "26447563-76c0-4b9e-bf6d-8ae1d7f3f4d5"
               ],
               "failures": [],
               "pending": [],
@@ -1154,7 +1154,7 @@
               "_timeout": 10000
             },
             {
-              "uuid": "f2d3a276-bc0a-4ed8-8dbd-af0938dd6017",
+              "uuid": "64a0dc04-4a7d-4a92-9b89-be412f7cad00",
               "title": "Edge Case 8: Invalid Project/Employee IDs",
               "fullFile": "/app/tests/edge-cases.test.js",
               "file": "/tests/edge-cases.test.js",
@@ -1174,8 +1174,8 @@
                   "context": null,
                   "code": "const res = await request(app)\n  .get('/projects/invalid/employees')\n  .set('Authorization', `Bearer ${adminToken}`);\nexpect(res.status).to.equal(400);",
                   "err": {},
-                  "uuid": "b76ce7cc-ee82-44a1-97a6-0f7e3c7c4753",
-                  "parentUUID": "f2d3a276-bc0a-4ed8-8dbd-af0938dd6017",
+                  "uuid": "7b862fd1-dda1-4122-9c0e-14d50d12a0ed",
+                  "parentUUID": "64a0dc04-4a7d-4a92-9b89-be412f7cad00",
                   "isHook": false,
                   "skipped": false
                 },
@@ -1183,7 +1183,7 @@
                   "title": "should validate employee ID in path parameters",
                   "fullTitle": "Edge Cases Tests Edge Case 8: Invalid Project/Employee IDs should validate employee ID in path parameters",
                   "timedOut": false,
-                  "duration": 3,
+                  "duration": 2,
                   "state": "passed",
                   "speed": "fast",
                   "pass": true,
@@ -1192,27 +1192,27 @@
                   "context": null,
                   "code": "const res = await request(app)\n  .delete(`/projects/${projectId}/employees/invalid`)\n  .set('Authorization', `Bearer ${adminToken}`);\nexpect(res.status).to.equal(400);",
                   "err": {},
-                  "uuid": "67cc55e2-2c13-4e08-8b2d-39862280cf5b",
-                  "parentUUID": "f2d3a276-bc0a-4ed8-8dbd-af0938dd6017",
+                  "uuid": "d5ab70d3-1d18-4418-839c-f6859d4ee6da",
+                  "parentUUID": "64a0dc04-4a7d-4a92-9b89-be412f7cad00",
                   "isHook": false,
                   "skipped": false
                 }
               ],
               "suites": [],
               "passes": [
-                "b76ce7cc-ee82-44a1-97a6-0f7e3c7c4753",
-                "67cc55e2-2c13-4e08-8b2d-39862280cf5b"
+                "7b862fd1-dda1-4122-9c0e-14d50d12a0ed",
+                "d5ab70d3-1d18-4418-839c-f6859d4ee6da"
               ],
               "failures": [],
               "pending": [],
               "skipped": [],
-              "duration": 6,
+              "duration": 5,
               "root": false,
               "rootEmpty": false,
               "_timeout": 10000
             },
             {
-              "uuid": "3311f7c6-3218-46ba-b45d-ac14b2ec925b",
+              "uuid": "da4c598e-a2ef-49c8-b53c-46507244ef7a",
               "title": "Edge Case 9: Email Update Edge Cases",
               "fullFile": "/app/tests/edge-cases.test.js",
               "file": "/tests/edge-cases.test.js",
@@ -1223,7 +1223,7 @@
                   "title": "should update email to lowercase automatically",
                   "fullTitle": "Edge Cases Tests Edge Case 9: Email Update Edge Cases should update email to lowercase automatically",
                   "timedOut": false,
-                  "duration": 9,
+                  "duration": 7,
                   "state": "passed",
                   "speed": "fast",
                   "pass": true,
@@ -1232,26 +1232,26 @@
                   "context": null,
                   "code": "const res = await request(app)\n  .put(`/users/${employeeId}`)\n  .set('Authorization', `Bearer ${adminToken}`)\n  .send({\n    email: 'NEWEMAIL@TEST.COM'\n  });\nexpect(res.status).to.equal(200);\nexpect(res.body.user.email).to.equal('newemail@test.com');",
                   "err": {},
-                  "uuid": "f0603b67-60be-4978-b953-5528e16cd373",
-                  "parentUUID": "3311f7c6-3218-46ba-b45d-ac14b2ec925b",
+                  "uuid": "b1bbf2a0-ca98-45a6-a63e-763bdda951a9",
+                  "parentUUID": "da4c598e-a2ef-49c8-b53c-46507244ef7a",
                   "isHook": false,
                   "skipped": false
                 }
               ],
               "suites": [],
               "passes": [
-                "f0603b67-60be-4978-b953-5528e16cd373"
+                "b1bbf2a0-ca98-45a6-a63e-763bdda951a9"
               ],
               "failures": [],
               "pending": [],
               "skipped": [],
-              "duration": 9,
+              "duration": 7,
               "root": false,
               "rootEmpty": false,
               "_timeout": 10000
             },
             {
-              "uuid": "467a0c05-4a11-40e6-aaa4-5b9d65a7f60a",
+              "uuid": "2416bc84-b5d8-42d2-83dc-af230ad8a4c7",
               "title": "Edge Case 10: Empty String Validation",
               "fullFile": "/app/tests/edge-cases.test.js",
               "file": "/tests/edge-cases.test.js",
@@ -1262,7 +1262,7 @@
                   "title": "should reject empty firstName",
                   "fullTitle": "Edge Cases Tests Edge Case 10: Empty String Validation should reject empty firstName",
                   "timedOut": false,
-                  "duration": 3,
+                  "duration": 4,
                   "state": "passed",
                   "speed": "fast",
                   "pass": true,
@@ -1271,8 +1271,8 @@
                   "context": null,
                   "code": "const res = await request(app)\n  .put(`/users/${employeeId}`)\n  .set('Authorization', `Bearer ${adminToken}`)\n  .send({\n    firstName: ''\n  });\nexpect(res.status).to.equal(400);",
                   "err": {},
-                  "uuid": "4a23d441-2d48-4a10-aed1-32ac636854d0",
-                  "parentUUID": "467a0c05-4a11-40e6-aaa4-5b9d65a7f60a",
+                  "uuid": "7254700d-1d36-4f5e-a952-28333916bb98",
+                  "parentUUID": "2416bc84-b5d8-42d2-83dc-af230ad8a4c7",
                   "isHook": false,
                   "skipped": false
                 },
@@ -1280,7 +1280,7 @@
                   "title": "should reject whitespace-only search queries",
                   "fullTitle": "Edge Cases Tests Edge Case 10: Empty String Validation should reject whitespace-only search queries",
                   "timedOut": false,
-                  "duration": 6,
+                  "duration": 5,
                   "state": "passed",
                   "speed": "fast",
                   "pass": true,
@@ -1289,16 +1289,16 @@
                   "context": null,
                   "code": "const res = await request(app)\n  .get('/projects?search=   ')\n  .set('Authorization', `Bearer ${adminToken}`);\n// Should not crash and return valid response\nexpect(res.status).to.equal(200);\nexpect(res.body.projects).to.be.an('array');",
                   "err": {},
-                  "uuid": "c3e26f91-b8e4-4781-9e3a-a58856a257b1",
-                  "parentUUID": "467a0c05-4a11-40e6-aaa4-5b9d65a7f60a",
+                  "uuid": "a4f8eefc-b55c-4608-ab92-a58453cdad42",
+                  "parentUUID": "2416bc84-b5d8-42d2-83dc-af230ad8a4c7",
                   "isHook": false,
                   "skipped": false
                 }
               ],
               "suites": [],
               "passes": [
-                "4a23d441-2d48-4a10-aed1-32ac636854d0",
-                "c3e26f91-b8e4-4781-9e3a-a58856a257b1"
+                "7254700d-1d36-4f5e-a952-28333916bb98",
+                "a4f8eefc-b55c-4608-ab92-a58453cdad42"
               ],
               "failures": [],
               "pending": [],
@@ -1309,7 +1309,7 @@
               "_timeout": 10000
             },
             {
-              "uuid": "fb772c28-d588-4a77-afd2-0167580f74c7",
+              "uuid": "d1fc73f1-8ce9-4009-bc72-f3747a702244",
               "title": "Edge Case 11: User ID Validation",
               "fullFile": "/app/tests/edge-cases.test.js",
               "file": "/tests/edge-cases.test.js",
@@ -1329,8 +1329,8 @@
                   "context": null,
                   "code": "const res = await request(app)\n  .delete('/users/invalid')\n  .set('Authorization', `Bearer ${adminToken}`);\nexpect(res.status).to.equal(400);\nexpect(res.body).to.have.property('errors');",
                   "err": {},
-                  "uuid": "840fec94-0e15-4df0-8009-fb819ce84ab4",
-                  "parentUUID": "fb772c28-d588-4a77-afd2-0167580f74c7",
+                  "uuid": "a61814c5-d222-4594-aeb9-74c2257a4cfc",
+                  "parentUUID": "d1fc73f1-8ce9-4009-bc72-f3747a702244",
                   "isHook": false,
                   "skipped": false
                 },
@@ -1338,7 +1338,7 @@
                   "title": "should validate user ID in update endpoint",
                   "fullTitle": "Edge Cases Tests Edge Case 11: User ID Validation should validate user ID in update endpoint",
                   "timedOut": false,
-                  "duration": 4,
+                  "duration": 8,
                   "state": "passed",
                   "speed": "fast",
                   "pass": true,
@@ -1347,8 +1347,8 @@
                   "context": null,
                   "code": "const res = await request(app)\n  .put('/users/abc')\n  .set('Authorization', `Bearer ${adminToken}`)\n  .send({\n    firstName: 'Updated'\n  });\nexpect(res.status).to.equal(400);\nexpect(res.body).to.have.property('errors');",
                   "err": {},
-                  "uuid": "823875cd-bc43-435d-9e32-1f5aba4f5828",
-                  "parentUUID": "fb772c28-d588-4a77-afd2-0167580f74c7",
+                  "uuid": "7ef4d3aa-f60a-4d7c-985d-f6b696e9016e",
+                  "parentUUID": "d1fc73f1-8ce9-4009-bc72-f3747a702244",
                   "isHook": false,
                   "skipped": false
                 },
@@ -1356,7 +1356,7 @@
                   "title": "should validate user ID in get endpoint",
                   "fullTitle": "Edge Cases Tests Edge Case 11: User ID Validation should validate user ID in get endpoint",
                   "timedOut": false,
-                  "duration": 3,
+                  "duration": 8,
                   "state": "passed",
                   "speed": "fast",
                   "pass": true,
@@ -1365,8 +1365,8 @@
                   "context": null,
                   "code": "const res = await request(app)\n  .get('/users/xyz')\n  .set('Authorization', `Bearer ${adminToken}`);\nexpect(res.status).to.equal(400);\nexpect(res.body).to.have.property('errors');",
                   "err": {},
-                  "uuid": "b7dafffd-befd-4db3-bb8b-c2a60c6af3f7",
-                  "parentUUID": "fb772c28-d588-4a77-afd2-0167580f74c7",
+                  "uuid": "302bbf07-301b-4556-a4ac-105259ce3321",
+                  "parentUUID": "d1fc73f1-8ce9-4009-bc72-f3747a702244",
                   "isHook": false,
                   "skipped": false
                 },
@@ -1374,7 +1374,7 @@
                   "title": "should reject negative user ID",
                   "fullTitle": "Edge Cases Tests Edge Case 11: User ID Validation should reject negative user ID",
                   "timedOut": false,
-                  "duration": 3,
+                  "duration": 4,
                   "state": "passed",
                   "speed": "fast",
                   "pass": true,
@@ -1383,8 +1383,8 @@
                   "context": null,
                   "code": "const res = await request(app)\n  .get('/users/-1')\n  .set('Authorization', `Bearer ${adminToken}`);\nexpect(res.status).to.equal(400);\nexpect(res.body).to.have.property('errors');",
                   "err": {},
-                  "uuid": "ff62b58e-bb17-493f-b512-b45110f2e52a",
-                  "parentUUID": "fb772c28-d588-4a77-afd2-0167580f74c7",
+                  "uuid": "f28517b8-5723-4784-81c8-04038c0ea6f8",
+                  "parentUUID": "d1fc73f1-8ce9-4009-bc72-f3747a702244",
                   "isHook": false,
                   "skipped": false
                 },
@@ -1401,30 +1401,30 @@
                   "context": null,
                   "code": "const res = await request(app)\n  .delete('/users/0')\n  .set('Authorization', `Bearer ${adminToken}`);\nexpect(res.status).to.equal(400);\nexpect(res.body).to.have.property('errors');",
                   "err": {},
-                  "uuid": "86b4d4a0-768c-4b59-925f-4723df0da48f",
-                  "parentUUID": "fb772c28-d588-4a77-afd2-0167580f74c7",
+                  "uuid": "e16201d0-9765-4e6b-a8ca-22758d74da53",
+                  "parentUUID": "d1fc73f1-8ce9-4009-bc72-f3747a702244",
                   "isHook": false,
                   "skipped": false
                 }
               ],
               "suites": [],
               "passes": [
-                "840fec94-0e15-4df0-8009-fb819ce84ab4",
-                "823875cd-bc43-435d-9e32-1f5aba4f5828",
-                "b7dafffd-befd-4db3-bb8b-c2a60c6af3f7",
-                "ff62b58e-bb17-493f-b512-b45110f2e52a",
-                "86b4d4a0-768c-4b59-925f-4723df0da48f"
+                "a61814c5-d222-4594-aeb9-74c2257a4cfc",
+                "7ef4d3aa-f60a-4d7c-985d-f6b696e9016e",
+                "302bbf07-301b-4556-a4ac-105259ce3321",
+                "f28517b8-5723-4784-81c8-04038c0ea6f8",
+                "e16201d0-9765-4e6b-a8ca-22758d74da53"
               ],
               "failures": [],
               "pending": [],
               "skipped": [],
-              "duration": 15,
+              "duration": 25,
               "root": false,
               "rootEmpty": false,
               "_timeout": 10000
             },
             {
-              "uuid": "49034f58-29f3-4c2e-a172-511d55e11216",
+              "uuid": "1a167315-c3d2-4097-bcff-174d781aa74e",
               "title": "Edge Case 12: Configuration Security",
               "fullFile": "/app/tests/edge-cases.test.js",
               "file": "/tests/edge-cases.test.js",
@@ -1435,7 +1435,7 @@
                   "title": "should have JWT_SECRET configured",
                   "fullTitle": "Edge Cases Tests Edge Case 12: Configuration Security should have JWT_SECRET configured",
                   "timedOut": false,
-                  "duration": 0,
+                  "duration": 1,
                   "state": "passed",
                   "speed": "fast",
                   "pass": true,
@@ -1444,8 +1444,8 @@
                   "context": null,
                   "code": "expect(config.jwtSecret).to.exist;\nexpect(config.jwtSecret).to.not.equal('');",
                   "err": {},
-                  "uuid": "cb899ded-f8fe-4a64-9206-91149d1bc954",
-                  "parentUUID": "49034f58-29f3-4c2e-a172-511d55e11216",
+                  "uuid": "094b7cb4-5661-4a46-89b1-dbb4d95b7ea3",
+                  "parentUUID": "1a167315-c3d2-4097-bcff-174d781aa74e",
                   "isHook": false,
                   "skipped": false
                 },
@@ -1462,21 +1462,21 @@
                   "context": null,
                   "code": "expect(config.secretWord).to.exist;\nexpect(config.secretWord).to.not.equal('');",
                   "err": {},
-                  "uuid": "f73ada80-9aba-4b5a-9fb0-fbb6545bf23f",
-                  "parentUUID": "49034f58-29f3-4c2e-a172-511d55e11216",
+                  "uuid": "16363d4c-7142-4d68-99b0-f42e97f34ac6",
+                  "parentUUID": "1a167315-c3d2-4097-bcff-174d781aa74e",
                   "isHook": false,
                   "skipped": false
                 }
               ],
               "suites": [],
               "passes": [
-                "cb899ded-f8fe-4a64-9206-91149d1bc954",
-                "f73ada80-9aba-4b5a-9fb0-fbb6545bf23f"
+                "094b7cb4-5661-4a46-89b1-dbb4d95b7ea3",
+                "16363d4c-7142-4d68-99b0-f42e97f34ac6"
               ],
               "failures": [],
               "pending": [],
               "skipped": [],
-              "duration": 0,
+              "duration": 1,
               "root": false,
               "rootEmpty": false,
               "_timeout": 10000
@@ -1492,7 +1492,7 @@
           "_timeout": 10000
         },
         {
-          "uuid": "6568830c-0815-48af-ad75-642178a9fdb6",
+          "uuid": "0cadff75-ce0e-41a6-9f4b-2327fe723f8e",
           "title": "Notification API",
           "fullFile": "/app/tests/notification.test.js",
           "file": "/tests/notification.test.js",
@@ -1501,7 +1501,7 @@
               "title": "\"before all\" hook in \"Notification API\"",
               "fullTitle": "Notification API \"before all\" hook in \"Notification API\"",
               "timedOut": false,
-              "duration": 196,
+              "duration": 200,
               "state": null,
               "speed": null,
               "pass": false,
@@ -1510,8 +1510,8 @@
               "context": null,
               "code": "// Drop and recreate schema to ensure clean state\nawait db.sequelize.query('DROP SCHEMA IF EXISTS public CASCADE;');\nawait db.sequelize.query('CREATE SCHEMA public;');\nawait db.sequelize.sync({ force: true });\n// Создаем администратора и получаем токен\nawait request(app)\n  .post('/register')\n  .send({\n    email: 'admin@example.com',\n    password: 'adminpassword',\n    firstName: 'Admin',\n    lastName: 'User',\n    middleName: 'Middle',\n    birthDate: '1980-01-01',\n    phone: '+987654321',\n    programmingLanguage: 'N/A',\n    role: 'admin',\n    secretWord: process.env.SECRET_WORD\n  });\nconst res = await request(app)\n  .post('/login')\n  .send({\n    email: 'admin@example.com',\n    password: 'adminpassword'\n  });\nadminToken = res.body.token;\n// Создаем сотрудника, к которому будет относиться уведомление\nemployee = await db.User.create({\n  firstName: 'John',\n  lastName: 'Doe',\n  middleName: 'Middle',\n  email: 'john.doe@example.com',\n  phone: '+123456789',\n  birthDate: '1990-01-01',\n  programmingLanguage: 'JavaScript',\n  country: 'USA',\n  hireDate: new Date(),\n  salary: 1000,\n  role: 'employee',\n  password: 'employeePassword'\n});\n// Создаем уведомление с relatedUserId\nawait db.Notification.create({\n  message: 'Test notification',\n  userId: 1, // Администратор\n  relatedUserId: employee.id, // Сотрудник, к которому относится уведомление\n  type: 'general',\n  eventDate: new Date(),\n  isRead: false\n});",
               "err": {},
-              "uuid": "c6088c52-4f5c-4dc2-b8e6-2aa6f43836b0",
-              "parentUUID": "6568830c-0815-48af-ad75-642178a9fdb6",
+              "uuid": "a71191e1-b218-4244-8224-18e2be5f6ca1",
+              "parentUUID": "0cadff75-ce0e-41a6-9f4b-2327fe723f8e",
               "isHook": true,
               "skipped": false
             }
@@ -1520,7 +1520,7 @@
           "tests": [],
           "suites": [
             {
-              "uuid": "a4d2f397-4ab7-41b0-871f-1d1eb36419de",
+              "uuid": "07c9c68e-2647-4eb9-8315-f2eff0ffffb4",
               "title": "GET /notifications",
               "fullFile": "/app/tests/notification.test.js",
               "file": "/tests/notification.test.js",
@@ -1531,7 +1531,7 @@
                   "title": "should get list of notifications for admin",
                   "fullTitle": "Notification API GET /notifications should get list of notifications for admin",
                   "timedOut": false,
-                  "duration": 5,
+                  "duration": 4,
                   "state": "passed",
                   "speed": "fast",
                   "pass": true,
@@ -1540,26 +1540,26 @@
                   "context": null,
                   "code": "const res = await request(app)\n  .get('/notifications')\n  .set('Authorization', `Bearer ${adminToken}`);\nexpect(res.status).to.equal(200);\nexpect(res.body).to.be.an('object');\nexpect(res.body.notifications[0]).to.have.property('message');\nexpect(res.body.notifications[0]).to.have.property('relatedUserId', employee.id);",
                   "err": {},
-                  "uuid": "06c484fc-34fe-453b-9ece-08a9a6491c10",
-                  "parentUUID": "a4d2f397-4ab7-41b0-871f-1d1eb36419de",
+                  "uuid": "b0349293-11ce-4564-b6e4-4a2bec3509bd",
+                  "parentUUID": "07c9c68e-2647-4eb9-8315-f2eff0ffffb4",
                   "isHook": false,
                   "skipped": false
                 }
               ],
               "suites": [],
               "passes": [
-                "06c484fc-34fe-453b-9ece-08a9a6491c10"
+                "b0349293-11ce-4564-b6e4-4a2bec3509bd"
               ],
               "failures": [],
               "pending": [],
               "skipped": [],
-              "duration": 5,
+              "duration": 4,
               "root": false,
               "rootEmpty": false,
               "_timeout": 10000
             },
             {
-              "uuid": "9bc654d1-1e78-42d6-a8aa-da39be9503f1",
+              "uuid": "997a4bfc-721c-44e2-bac1-bb60bff1e703",
               "title": "PATCH /notifications/:id/mark-as-read",
               "fullFile": "/app/tests/notification.test.js",
               "file": "/tests/notification.test.js",
@@ -1579,15 +1579,15 @@
                   "context": null,
                   "code": "const res = await request(app)\n  .patch('/notifications/1/mark-as-read')\n  .set('Authorization', `Bearer ${adminToken}`);\nexpect(res.status).to.equal(200);\nexpect(res.body).to.have.property('message', 'Уведомление отмечено как прочитанное');\n// Проверяем, что уведомление действительно отмечено как прочитанное\nconst notification = await db.Notification.findByPk(1);\nexpect(notification.isRead).to.be.true;",
                   "err": {},
-                  "uuid": "949d9e46-33a5-47e8-9244-4cae0baf25e3",
-                  "parentUUID": "9bc654d1-1e78-42d6-a8aa-da39be9503f1",
+                  "uuid": "0154170c-e1e7-4823-9d9c-5376196be1ba",
+                  "parentUUID": "997a4bfc-721c-44e2-bac1-bb60bff1e703",
                   "isHook": false,
                   "skipped": false
                 }
               ],
               "suites": [],
               "passes": [
-                "949d9e46-33a5-47e8-9244-4cae0baf25e3"
+                "0154170c-e1e7-4823-9d9c-5376196be1ba"
               ],
               "failures": [],
               "pending": [],
@@ -1608,7 +1608,7 @@
           "_timeout": 10000
         },
         {
-          "uuid": "e04c7636-3772-42e3-b9ab-d17537bd60ad",
+          "uuid": "4483d0fc-da5f-4a8d-a0d8-3cd9217cab03",
           "title": "Notification Service",
           "fullFile": "/app/tests/notificationService.test.js",
           "file": "/tests/notificationService.test.js",
@@ -1617,7 +1617,7 @@
               "title": "\"before each\" hook in \"Notification Service\"",
               "fullTitle": "Notification Service \"before each\" hook in \"Notification Service\"",
               "timedOut": false,
-              "duration": 19,
+              "duration": 15,
               "state": null,
               "speed": null,
               "pass": false,
@@ -1626,8 +1626,8 @@
               "context": null,
               "code": "sandbox = sinon.createSandbox();\n// Drop and recreate schema to ensure clean state\nawait db.sequelize.query('DROP SCHEMA IF EXISTS public CASCADE;');\nawait db.sequelize.query('CREATE SCHEMA public;');\n// Синхронизация таблицы Users\nawait db.User.sync({ force: true }); // Создаем или обновляем таблицу Users\nawait db.Notification.sync({ force: true }); // Создаем или обновляем таблицу Notifications\n// Мокаем методы создания уведомлений\nsandbox.stub(db.Notification, 'findOne').resolves(null);\nsandbox.stub(db.Notification, 'create').resolves();",
               "err": {},
-              "uuid": "6e0990d6-d974-48bb-a95a-6fb063c18f9c",
-              "parentUUID": "e04c7636-3772-42e3-b9ab-d17537bd60ad",
+              "uuid": "7c45fce2-b868-4736-84b2-bc9ee153df53",
+              "parentUUID": "4483d0fc-da5f-4a8d-a0d8-3cd9217cab03",
               "isHook": true,
               "skipped": false
             }
@@ -1646,8 +1646,8 @@
               "context": null,
               "code": "sandbox.restore();",
               "err": {},
-              "uuid": "b440b8a7-7e53-4b49-81b9-a2ea7b5d34d5",
-              "parentUUID": "e04c7636-3772-42e3-b9ab-d17537bd60ad",
+              "uuid": "b9a73efe-bfa9-47c2-9bab-0ca81f381078",
+              "parentUUID": "4483d0fc-da5f-4a8d-a0d8-3cd9217cab03",
               "isHook": true,
               "skipped": false
             }
@@ -1666,8 +1666,8 @@
               "context": null,
               "code": "const scheduleJobStub = sandbox.stub(schedule, 'scheduleJob');\nscheduleNotifications();\nexpect(scheduleJobStub.calledOnce).to.be.true;\nexpect(scheduleJobStub.firstCall.args[0]).to.equal('0 0 * * *');",
               "err": {},
-              "uuid": "5d3edbcf-8733-4492-9465-183557c3751e",
-              "parentUUID": "e04c7636-3772-42e3-b9ab-d17537bd60ad",
+              "uuid": "ec46283a-633e-490b-aba7-19f6560f5de2",
+              "parentUUID": "4483d0fc-da5f-4a8d-a0d8-3cd9217cab03",
               "isHook": false,
               "skipped": false
             },
@@ -1675,7 +1675,7 @@
               "title": "should send birthday reminder notifications for users with birthdays in 30 days",
               "fullTitle": "Notification Service should send birthday reminder notifications for users with birthdays in 30 days",
               "timedOut": false,
-              "duration": 1,
+              "duration": 2,
               "state": "passed",
               "speed": "fast",
               "pass": true,
@@ -1684,8 +1684,8 @@
               "context": null,
               "code": "// Дата \"сегодня\"\nconst today = new Date();\n\n// Получаем всех пользователей из базы\nconst users = await db.User.findAll({ where: { role: 'employee' } });\nconst admins = await db.User.findAll({ where: { role: 'admin' } });\nconst userWithUpcomingBirthday = users.find(user => {\n  const birthDate = new Date(user.birthDate);\n  const currentYear = today.getFullYear();\n  let nextBirthday = new Date(currentYear, birthDate.getMonth(), birthDate.getDate());\n  if (nextBirthday < today) {\n    nextBirthday.setFullYear(currentYear + 1);\n  }\n  const daysUntilBirthday = Math.ceil((nextBirthday - today) / (1000 * 60 * 60 * 24));\n  return daysUntilBirthday === 30;\n});\nif (userWithUpcomingBirthday) {\n  await scheduleNotifications();\n  expect(db.Notification.create.called).to.be.true;\n  const notificationArgs = db.Notification.create.firstCall.args[0];\n  expect(notificationArgs.message).to.include(`Через месяц день рождения у ${userWithUpcomingBirthday.firstName} ${userWithUpcomingBirthday.lastName}`);\n  expect(notificationArgs.type).to.equal('birthday_reminder');\n} else {\n  console.log('Нет пользователей с днем рождения через 30 дней.');\n}",
               "err": {},
-              "uuid": "8f56a500-ce6f-42b2-89a4-18d8482d3065",
-              "parentUUID": "e04c7636-3772-42e3-b9ab-d17537bd60ad",
+              "uuid": "8681ef1c-30dd-4a6f-abc9-37e218061137",
+              "parentUUID": "4483d0fc-da5f-4a8d-a0d8-3cd9217cab03",
               "isHook": false,
               "skipped": false
             },
@@ -1702,8 +1702,8 @@
               "context": null,
               "code": "const today = new Date();\n// Получаем всех пользователей\nconst users = await db.User.findAll({ where: { role: 'employee' } });\nconst admins = await db.User.findAll({ where: { role: 'admin' } });\nconst userWithUpcomingRaise = users.find(user => {\n  const lastIncrease = new Date(user.lastSalaryIncreaseDate || user.hireDate);\n  const nextIncreaseDate = new Date(lastIncrease);\n  nextIncreaseDate.setMonth(nextIncreaseDate.getMonth() + 6);\n  const daysUntilNextIncrease = Math.ceil((nextIncreaseDate - today) / (1000 * 60 * 60 * 24));\n  return daysUntilNextIncrease === 30;\n});\nif (userWithUpcomingRaise) {\n  await scheduleNotifications();\n  expect(db.Notification.create.called).to.be.true;\n  const notificationArgs = db.Notification.create.firstCall.args[0];\n  expect(notificationArgs.message).to.include(`Через месяц запланировано повышение зарплаты для сотрудника ${userWithUpcomingRaise.firstName} ${userWithUpcomingRaise.lastName}`);\n  expect(notificationArgs.type).to.equal('salary_increase_reminder');\n} else {\n  console.log('Нет сотрудников, у которых запланировано повышение зарплаты через 30 дней.');\n}",
               "err": {},
-              "uuid": "85a60e18-752a-4d44-a39d-d965f8393525",
-              "parentUUID": "e04c7636-3772-42e3-b9ab-d17537bd60ad",
+              "uuid": "26320369-2b0c-4769-af27-425a59b8df66",
+              "parentUUID": "4483d0fc-da5f-4a8d-a0d8-3cd9217cab03",
               "isHook": false,
               "skipped": false
             },
@@ -1720,29 +1720,29 @@
               "context": null,
               "code": "const today = new Date();\n// Получаем всех пользователей\nconst users = await db.User.findAll({ where: { role: 'employee' } });\nconst admins = await db.User.findAll({ where: { role: 'admin' } });\nconst userEligibleForRaise = users.find(user => {\n  const lastIncrease = new Date(user.lastSalaryIncreaseDate || user.hireDate);\n  const nextIncreaseDate = new Date(lastIncrease);\n  nextIncreaseDate.setMonth(nextIncreaseDate.getMonth() + 6);\n  const daysUntilNextIncrease = Math.ceil((nextIncreaseDate - today) / (1000 * 60 * 60 * 24));\n  return daysUntilNextIncrease <= 0 && user.salary < 1500;\n});\nif (userEligibleForRaise) {\n  sandbox.stub(userEligibleForRaise, 'update').resolves();  // Мокаем метод update\n  await scheduleNotifications();\n  expect(userEligibleForRaise.update.calledOnce).to.be.true;\n  const updateArgs = userEligibleForRaise.update.firstCall.args[0];\n  expect(updateArgs.salary).to.be.at.most(1500);  // Проверяем, что зарплата увеличена корректно\n  // Проверяем, что уведомление о повышении зарплаты было создано\n  expect(db.Notification.create.called).to.be.true;\n  const notificationArgs = db.Notification.create.firstCall.args[0];\n  expect(notificationArgs.message).to.include(`Зарплата сотрудника ${userEligibleForRaise.firstName} ${userEligibleForRaise.lastName} была автоматически увеличена`);\n  expect(notificationArgs.type).to.equal('salary_increased');\n} else {\n  console.log('Нет сотрудников, которым требуется повысить зарплату.');\n}",
               "err": {},
-              "uuid": "91cbffda-1a2d-482a-97f6-4f12cbd7d70f",
-              "parentUUID": "e04c7636-3772-42e3-b9ab-d17537bd60ad",
+              "uuid": "95b72308-0505-458e-8408-a56732eb43ae",
+              "parentUUID": "4483d0fc-da5f-4a8d-a0d8-3cd9217cab03",
               "isHook": false,
               "skipped": false
             }
           ],
           "suites": [],
           "passes": [
-            "5d3edbcf-8733-4492-9465-183557c3751e",
-            "8f56a500-ce6f-42b2-89a4-18d8482d3065",
-            "85a60e18-752a-4d44-a39d-d965f8393525",
-            "91cbffda-1a2d-482a-97f6-4f12cbd7d70f"
+            "ec46283a-633e-490b-aba7-19f6560f5de2",
+            "8681ef1c-30dd-4a6f-abc9-37e218061137",
+            "26320369-2b0c-4769-af27-425a59b8df66",
+            "95b72308-0505-458e-8408-a56732eb43ae"
           ],
           "failures": [],
           "pending": [],
           "skipped": [],
-          "duration": 5,
+          "duration": 6,
           "root": false,
           "rootEmpty": false,
           "_timeout": 10000
         },
         {
-          "uuid": "41e57b7a-b93e-4082-b78c-ef5be43f40d6",
+          "uuid": "c74d7e7a-9129-4881-8eb0-c8527a238967",
           "title": "Project API",
           "fullFile": "/app/tests/project.test.js",
           "file": "/tests/project.test.js",
@@ -1751,7 +1751,7 @@
               "title": "\"before all\" hook in \"Project API\"",
               "fullTitle": "Project API \"before all\" hook in \"Project API\"",
               "timedOut": false,
-              "duration": 353,
+              "duration": 360,
               "state": null,
               "speed": null,
               "pass": false,
@@ -1760,8 +1760,8 @@
               "context": null,
               "code": "// Drop and recreate schema to ensure clean state\nawait db.sequelize.query('DROP SCHEMA IF EXISTS public CASCADE;');\nawait db.sequelize.query('CREATE SCHEMA public;');\nawait db.sequelize.sync({ force: true });\n// Create admin and get token\nawait request(app)\n  .post('/register')\n  .send({\n    email: 'admin@example.com',\n    password: 'adminpassword',\n    firstName: 'Admin',\n    lastName: 'User',\n    middleName: 'Middle',\n    birthDate: '1980-01-01',\n    phone: '+987654321',\n    programmingLanguage: 'N/A',\n    role: 'admin',\n    secretWord: process.env.SECRET_WORD\n  });\nconst adminRes = await request(app)\n  .post('/login')\n  .send({\n    email: 'admin@example.com',\n    password: 'adminpassword'\n  });\nadminToken = adminRes.body.token;\n// Create employee and get token\nawait request(app)\n  .post('/register')\n  .send({\n    email: 'employee@example.com',\n    password: 'password123',\n    firstName: 'John',\n    lastName: 'Doe',\n    middleName: 'Middle',\n    birthDate: '1990-01-01',\n    phone: '+123456789',\n    programmingLanguage: 'JavaScript',\n    country: 'USA',\n    englishLevel: 'Intermediate',\n    registrationDate: '2021-01-01'\n  });\nconst employeeRes = await request(app)\n  .post('/login')\n  .send({\n    email: 'employee@example.com',\n    password: 'password123'\n  });\nemployeeToken = employeeRes.body.token;",
               "err": {},
-              "uuid": "58d6aa91-7f5d-425e-957d-5a508a283342",
-              "parentUUID": "41e57b7a-b93e-4082-b78c-ef5be43f40d6",
+              "uuid": "17a9d0d3-ebb3-457d-90db-d731f409e567",
+              "parentUUID": "c74d7e7a-9129-4881-8eb0-c8527a238967",
               "isHook": true,
               "skipped": false
             }
@@ -1770,7 +1770,7 @@
           "tests": [],
           "suites": [
             {
-              "uuid": "8769e5ed-838c-485a-9b02-4aef9b4b9342",
+              "uuid": "5fd57d1b-099a-409b-95b7-a9dc9fa1cb90",
               "title": "POST /projects",
               "fullFile": "/app/tests/project.test.js",
               "file": "/tests/project.test.js",
@@ -1781,7 +1781,7 @@
                   "title": "should create a project as admin",
                   "fullTitle": "Project API POST /projects should create a project as admin",
                   "timedOut": false,
-                  "duration": 7,
+                  "duration": 6,
                   "state": "passed",
                   "speed": "fast",
                   "pass": true,
@@ -1790,8 +1790,8 @@
                   "context": null,
                   "code": "const res = await request(app)\n  .post('/projects')\n  .set('Authorization', `Bearer ${adminToken}`)\n  .send({\n    name: 'Test Project',\n    description: 'This is a test project description',\n    wage: 5000,\n    active: true\n  });\nexpect(res.status).to.equal(201);\nexpect(res.body).to.have.property('project');\nexpect(res.body.project).to.have.property('id');\nexpect(res.body.project.name).to.equal('Test Project');\ntestProjectId = res.body.project.id;",
                   "err": {},
-                  "uuid": "723ab491-a612-4ccc-ab86-7c3b109f0b2a",
-                  "parentUUID": "8769e5ed-838c-485a-9b02-4aef9b4b9342",
+                  "uuid": "f937e5ad-ed3c-42b5-aa18-2ce7c1c68c6c",
+                  "parentUUID": "5fd57d1b-099a-409b-95b7-a9dc9fa1cb90",
                   "isHook": false,
                   "skipped": false
                 },
@@ -1799,7 +1799,7 @@
                   "title": "should fail to create project without authentication",
                   "fullTitle": "Project API POST /projects should fail to create project without authentication",
                   "timedOut": false,
-                  "duration": 1,
+                  "duration": 2,
                   "state": "passed",
                   "speed": "fast",
                   "pass": true,
@@ -1808,8 +1808,8 @@
                   "context": null,
                   "code": "const res = await request(app)\n  .post('/projects')\n  .send({\n    name: 'Unauthenticated Project',\n    description: 'This should fail'\n  });\nexpect(res.status).to.equal(401);",
                   "err": {},
-                  "uuid": "d113e0d2-39a7-4ed4-9142-a39e2581fc4c",
-                  "parentUUID": "8769e5ed-838c-485a-9b02-4aef9b4b9342",
+                  "uuid": "30717ef1-15f2-47b3-890b-a35d9bb6364f",
+                  "parentUUID": "5fd57d1b-099a-409b-95b7-a9dc9fa1cb90",
                   "isHook": false,
                   "skipped": false
                 },
@@ -1826,8 +1826,8 @@
                   "context": null,
                   "code": "const res = await request(app)\n  .post('/projects')\n  .set('Authorization', `Bearer ${employeeToken}`)\n  .send({\n    name: 'Employee Project',\n    description: 'This should fail because employee is not admin'\n  });\nexpect(res.status).to.equal(403);",
                   "err": {},
-                  "uuid": "c2d9ba92-88ea-44d5-9975-0eac009348e9",
-                  "parentUUID": "8769e5ed-838c-485a-9b02-4aef9b4b9342",
+                  "uuid": "8f7ebf5f-eef2-44ca-9d6d-61da8741ce25",
+                  "parentUUID": "5fd57d1b-099a-409b-95b7-a9dc9fa1cb90",
                   "isHook": false,
                   "skipped": false
                 },
@@ -1844,8 +1844,8 @@
                   "context": null,
                   "code": "const res = await request(app)\n  .post('/projects')\n  .set('Authorization', `Bearer ${adminToken}`)\n  .send({\n    name: 'A', // Too short\n    description: 'Short' // Too short\n  });\nexpect(res.status).to.equal(400);",
                   "err": {},
-                  "uuid": "c8ba7cac-bbc8-4212-be08-b9702f794a83",
-                  "parentUUID": "8769e5ed-838c-485a-9b02-4aef9b4b9342",
+                  "uuid": "8f8b6616-4ddd-4580-a856-72f2c42408c8",
+                  "parentUUID": "5fd57d1b-099a-409b-95b7-a9dc9fa1cb90",
                   "isHook": false,
                   "skipped": false
                 },
@@ -1853,7 +1853,7 @@
                   "title": "should fail to create duplicate project name",
                   "fullTitle": "Project API POST /projects should fail to create duplicate project name",
                   "timedOut": false,
-                  "duration": 4,
+                  "duration": 3,
                   "state": "passed",
                   "speed": "fast",
                   "pass": true,
@@ -1862,30 +1862,30 @@
                   "context": null,
                   "code": "const res = await request(app)\n  .post('/projects')\n  .set('Authorization', `Bearer ${adminToken}`)\n  .send({\n    name: 'Test Project', // Duplicate\n    description: 'This is a duplicate project name'\n  });\nexpect(res.status).to.equal(400);",
                   "err": {},
-                  "uuid": "62edea79-cc33-4a04-8011-cb92abf378da",
-                  "parentUUID": "8769e5ed-838c-485a-9b02-4aef9b4b9342",
+                  "uuid": "aa8c9898-5502-472f-8dcb-17484433f75a",
+                  "parentUUID": "5fd57d1b-099a-409b-95b7-a9dc9fa1cb90",
                   "isHook": false,
                   "skipped": false
                 }
               ],
               "suites": [],
               "passes": [
-                "723ab491-a612-4ccc-ab86-7c3b109f0b2a",
-                "d113e0d2-39a7-4ed4-9142-a39e2581fc4c",
-                "c2d9ba92-88ea-44d5-9975-0eac009348e9",
-                "c8ba7cac-bbc8-4212-be08-b9702f794a83",
-                "62edea79-cc33-4a04-8011-cb92abf378da"
+                "f937e5ad-ed3c-42b5-aa18-2ce7c1c68c6c",
+                "30717ef1-15f2-47b3-890b-a35d9bb6364f",
+                "8f7ebf5f-eef2-44ca-9d6d-61da8741ce25",
+                "8f8b6616-4ddd-4580-a856-72f2c42408c8",
+                "aa8c9898-5502-472f-8dcb-17484433f75a"
               ],
               "failures": [],
               "pending": [],
               "skipped": [],
-              "duration": 18,
+              "duration": 17,
               "root": false,
               "rootEmpty": false,
               "_timeout": 10000
             },
             {
-              "uuid": "ff59119f-37c9-46cd-87cb-4b7e9adf5f46",
+              "uuid": "e9d9c0c4-2c1c-4f06-8b0d-702ef6a78ac6",
               "title": "GET /projects",
               "fullFile": "/app/tests/project.test.js",
               "file": "/tests/project.test.js",
@@ -1905,8 +1905,8 @@
                   "context": null,
                   "code": "const res = await request(app)\n  .get('/projects')\n  .set('Authorization', `Bearer ${adminToken}`);\nexpect(res.status).to.equal(200);\nexpect(res.body).to.have.property('projects');\nexpect(res.body.projects).to.be.an('array');\nexpect(res.body.projects.length).to.be.greaterThan(0);\nexpect(res.body.projects[0]).to.have.property('wage'); // Admin can see wage",
                   "err": {},
-                  "uuid": "4ef4ed9f-ebc2-4cb2-bd6b-f8a7c252259c",
-                  "parentUUID": "ff59119f-37c9-46cd-87cb-4b7e9adf5f46",
+                  "uuid": "9e6f3aac-7561-40d7-b0f8-ee7470388a55",
+                  "parentUUID": "e9d9c0c4-2c1c-4f06-8b0d-702ef6a78ac6",
                   "isHook": false,
                   "skipped": false
                 },
@@ -1923,8 +1923,8 @@
                   "context": null,
                   "code": "const res = await request(app)\n  .get('/projects')\n  .set('Authorization', `Bearer ${employeeToken}`);\nexpect(res.status).to.equal(200);\nexpect(res.body).to.have.property('projects');\nexpect(res.body.projects).to.be.an('array');\nexpect(res.body.projects.length).to.be.greaterThan(0);\nexpect(res.body.projects[0]).to.not.have.property('wage'); // Employee cannot see wage",
                   "err": {},
-                  "uuid": "3d1e850f-39c6-4001-9266-d9d77de117fb",
-                  "parentUUID": "ff59119f-37c9-46cd-87cb-4b7e9adf5f46",
+                  "uuid": "a743bc4d-6ec9-4c4a-913c-93f814474928",
+                  "parentUUID": "e9d9c0c4-2c1c-4f06-8b0d-702ef6a78ac6",
                   "isHook": false,
                   "skipped": false
                 },
@@ -1941,8 +1941,8 @@
                   "context": null,
                   "code": "const res = await request(app)\n  .get('/projects?active=true')\n  .set('Authorization', `Bearer ${adminToken}`);\nexpect(res.status).to.equal(200);\nexpect(res.body.projects).to.be.an('array');\nif (res.body.projects.length > 0) {\n  expect(res.body.projects.every(p => p.active === true)).to.be.true;\n}",
                   "err": {},
-                  "uuid": "5f8fee67-bcc1-435c-a0ba-6acc4055a8ef",
-                  "parentUUID": "ff59119f-37c9-46cd-87cb-4b7e9adf5f46",
+                  "uuid": "62175510-5e07-4889-bb66-d00cb5c6bfc7",
+                  "parentUUID": "e9d9c0c4-2c1c-4f06-8b0d-702ef6a78ac6",
                   "isHook": false,
                   "skipped": false
                 },
@@ -1959,8 +1959,8 @@
                   "context": null,
                   "code": "const res = await request(app)\n  .get('/projects?search=Test')\n  .set('Authorization', `Bearer ${adminToken}`);\nexpect(res.status).to.equal(200);\nexpect(res.body.projects.length).to.be.greaterThan(0);",
                   "err": {},
-                  "uuid": "d57b6d85-6adc-4619-afa3-8c41dbe234a8",
-                  "parentUUID": "ff59119f-37c9-46cd-87cb-4b7e9adf5f46",
+                  "uuid": "40bfd104-f4cc-46b5-9ba7-6d4097b82a80",
+                  "parentUUID": "e9d9c0c4-2c1c-4f06-8b0d-702ef6a78ac6",
                   "isHook": false,
                   "skipped": false
                 },
@@ -1968,7 +1968,7 @@
                   "title": "should paginate projects",
                   "fullTitle": "Project API GET /projects should paginate projects",
                   "timedOut": false,
-                  "duration": 4,
+                  "duration": 3,
                   "state": "passed",
                   "speed": "fast",
                   "pass": true,
@@ -1977,30 +1977,30 @@
                   "context": null,
                   "code": "const res = await request(app)\n  .get('/projects?page=1&limit=1')\n  .set('Authorization', `Bearer ${adminToken}`);\nexpect(res.status).to.equal(200);\nexpect(res.body.projects.length).to.equal(1);\nexpect(res.body).to.have.property('totalPages');",
                   "err": {},
-                  "uuid": "54f8e866-8720-47be-b2ae-3d699ac99b17",
-                  "parentUUID": "ff59119f-37c9-46cd-87cb-4b7e9adf5f46",
+                  "uuid": "e143eec3-0408-448a-9fbb-0dff0f76708d",
+                  "parentUUID": "e9d9c0c4-2c1c-4f06-8b0d-702ef6a78ac6",
                   "isHook": false,
                   "skipped": false
                 }
               ],
               "suites": [],
               "passes": [
-                "4ef4ed9f-ebc2-4cb2-bd6b-f8a7c252259c",
-                "3d1e850f-39c6-4001-9266-d9d77de117fb",
-                "5f8fee67-bcc1-435c-a0ba-6acc4055a8ef",
-                "d57b6d85-6adc-4619-afa3-8c41dbe234a8",
-                "54f8e866-8720-47be-b2ae-3d699ac99b17"
+                "9e6f3aac-7561-40d7-b0f8-ee7470388a55",
+                "a743bc4d-6ec9-4c4a-913c-93f814474928",
+                "62175510-5e07-4889-bb66-d00cb5c6bfc7",
+                "40bfd104-f4cc-46b5-9ba7-6d4097b82a80",
+                "e143eec3-0408-448a-9fbb-0dff0f76708d"
               ],
               "failures": [],
               "pending": [],
               "skipped": [],
-              "duration": 20,
+              "duration": 19,
               "root": false,
               "rootEmpty": false,
               "_timeout": 10000
             },
             {
-              "uuid": "aff8726c-6565-4cbc-abc1-e3a4c8cb02e6",
+              "uuid": "778e5fab-cb7a-4b4a-a5f7-fb20e4c455ab",
               "title": "GET /projects/:id",
               "fullFile": "/app/tests/project.test.js",
               "file": "/tests/project.test.js",
@@ -2011,7 +2011,7 @@
                   "title": "should get a single project as admin",
                   "fullTitle": "Project API GET /projects/:id should get a single project as admin",
                   "timedOut": false,
-                  "duration": 6,
+                  "duration": 4,
                   "state": "passed",
                   "speed": "fast",
                   "pass": true,
@@ -2020,8 +2020,8 @@
                   "context": null,
                   "code": "const res = await request(app)\n  .get(`/projects/${testProjectId}`)\n  .set('Authorization', `Bearer ${adminToken}`);\nexpect(res.status).to.equal(200);\nexpect(res.body).to.have.property('id');\nexpect(res.body.id).to.equal(testProjectId);\nexpect(res.body).to.have.property('wage'); // Admin can see wage",
                   "err": {},
-                  "uuid": "e44c9789-ac87-4e62-a0ff-f30097fe3437",
-                  "parentUUID": "aff8726c-6565-4cbc-abc1-e3a4c8cb02e6",
+                  "uuid": "47ce81db-313b-48e8-bb65-ebd23d6f6363",
+                  "parentUUID": "778e5fab-cb7a-4b4a-a5f7-fb20e4c455ab",
                   "isHook": false,
                   "skipped": false
                 },
@@ -2038,8 +2038,8 @@
                   "context": null,
                   "code": "const res = await request(app)\n  .get(`/projects/${testProjectId}`)\n  .set('Authorization', `Bearer ${employeeToken}`);\nexpect(res.status).to.equal(200);\nexpect(res.body).to.have.property('id');\nexpect(res.body).to.not.have.property('wage'); // Employee cannot see wage",
                   "err": {},
-                  "uuid": "6bd3f3bf-8d3a-4e63-8cf5-fa565650cdd8",
-                  "parentUUID": "aff8726c-6565-4cbc-abc1-e3a4c8cb02e6",
+                  "uuid": "9845e002-5495-4fa7-b129-a2f210171ba5",
+                  "parentUUID": "778e5fab-cb7a-4b4a-a5f7-fb20e4c455ab",
                   "isHook": false,
                   "skipped": false
                 },
@@ -2056,8 +2056,8 @@
                   "context": null,
                   "code": "const res = await request(app)\n  .get('/projects/99999')\n  .set('Authorization', `Bearer ${adminToken}`);\nexpect(res.status).to.equal(404);",
                   "err": {},
-                  "uuid": "6a12943a-c6ba-4b03-b1ed-cc9aecdffadb",
-                  "parentUUID": "aff8726c-6565-4cbc-abc1-e3a4c8cb02e6",
+                  "uuid": "72233a69-95e9-4030-979f-0e1211c8ae08",
+                  "parentUUID": "778e5fab-cb7a-4b4a-a5f7-fb20e4c455ab",
                   "isHook": false,
                   "skipped": false
                 },
@@ -2074,29 +2074,29 @@
                   "context": null,
                   "code": "const res = await request(app)\n  .get('/projects/invalid')\n  .set('Authorization', `Bearer ${adminToken}`);\nexpect(res.status).to.equal(400);",
                   "err": {},
-                  "uuid": "c76e4847-0660-4fdf-a06f-4bb4f20fbab2",
-                  "parentUUID": "aff8726c-6565-4cbc-abc1-e3a4c8cb02e6",
+                  "uuid": "ddf07c60-a543-4a70-8723-84f4ee4ebc8d",
+                  "parentUUID": "778e5fab-cb7a-4b4a-a5f7-fb20e4c455ab",
                   "isHook": false,
                   "skipped": false
                 }
               ],
               "suites": [],
               "passes": [
-                "e44c9789-ac87-4e62-a0ff-f30097fe3437",
-                "6bd3f3bf-8d3a-4e63-8cf5-fa565650cdd8",
-                "6a12943a-c6ba-4b03-b1ed-cc9aecdffadb",
-                "c76e4847-0660-4fdf-a06f-4bb4f20fbab2"
+                "47ce81db-313b-48e8-bb65-ebd23d6f6363",
+                "9845e002-5495-4fa7-b129-a2f210171ba5",
+                "72233a69-95e9-4030-979f-0e1211c8ae08",
+                "ddf07c60-a543-4a70-8723-84f4ee4ebc8d"
               ],
               "failures": [],
               "pending": [],
               "skipped": [],
-              "duration": 16,
+              "duration": 14,
               "root": false,
               "rootEmpty": false,
               "_timeout": 10000
             },
             {
-              "uuid": "f92ffe30-9e4e-4b44-bfb6-470cced23b7b",
+              "uuid": "dc4b1482-2395-4681-8178-a8a5466cc09c",
               "title": "PUT /projects/:id",
               "fullFile": "/app/tests/project.test.js",
               "file": "/tests/project.test.js",
@@ -2107,7 +2107,7 @@
                   "title": "should update a project as admin",
                   "fullTitle": "Project API PUT /projects/:id should update a project as admin",
                   "timedOut": false,
-                  "duration": 8,
+                  "duration": 7,
                   "state": "passed",
                   "speed": "fast",
                   "pass": true,
@@ -2116,8 +2116,8 @@
                   "context": null,
                   "code": "const res = await request(app)\n  .put(`/projects/${testProjectId}`)\n  .set('Authorization', `Bearer ${adminToken}`)\n  .send({\n    name: 'Updated Test Project',\n    description: 'This is an updated description',\n    wage: 6000\n  });\nexpect(res.status).to.equal(200);\nexpect(res.body.project.name).to.equal('Updated Test Project');\nexpect(res.body.project.wage).to.equal(6000);",
                   "err": {},
-                  "uuid": "d3bf5211-461c-4c3e-8375-13d46bc83ea0",
-                  "parentUUID": "f92ffe30-9e4e-4b44-bfb6-470cced23b7b",
+                  "uuid": "d70ad0a4-775c-4756-866d-6bf8b8691d2c",
+                  "parentUUID": "dc4b1482-2395-4681-8178-a8a5466cc09c",
                   "isHook": false,
                   "skipped": false
                 },
@@ -2125,7 +2125,7 @@
                   "title": "should fail to update project as employee",
                   "fullTitle": "Project API PUT /projects/:id should fail to update project as employee",
                   "timedOut": false,
-                  "duration": 3,
+                  "duration": 4,
                   "state": "passed",
                   "speed": "fast",
                   "pass": true,
@@ -2134,8 +2134,8 @@
                   "context": null,
                   "code": "const res = await request(app)\n  .put(`/projects/${testProjectId}`)\n  .set('Authorization', `Bearer ${employeeToken}`)\n  .send({\n    name: 'Should Fail'\n  });\nexpect(res.status).to.equal(403);",
                   "err": {},
-                  "uuid": "4c73f64b-7b88-482e-8a56-ba6830537b9a",
-                  "parentUUID": "f92ffe30-9e4e-4b44-bfb6-470cced23b7b",
+                  "uuid": "863bc0cb-2242-4b23-839e-61046feb6050",
+                  "parentUUID": "dc4b1482-2395-4681-8178-a8a5466cc09c",
                   "isHook": false,
                   "skipped": false
                 },
@@ -2152,17 +2152,17 @@
                   "context": null,
                   "code": "const res = await request(app)\n  .put(`/projects/${testProjectId}`)\n  .set('Authorization', `Bearer ${adminToken}`)\n  .send({\n    description: 'Short' // Too short\n  });\nexpect(res.status).to.equal(400);",
                   "err": {},
-                  "uuid": "39c306ee-9f32-400d-b7d1-3c04c251ad80",
-                  "parentUUID": "f92ffe30-9e4e-4b44-bfb6-470cced23b7b",
+                  "uuid": "840bd878-f3ac-462d-95a7-ed362d55f73d",
+                  "parentUUID": "dc4b1482-2395-4681-8178-a8a5466cc09c",
                   "isHook": false,
                   "skipped": false
                 }
               ],
               "suites": [],
               "passes": [
-                "d3bf5211-461c-4c3e-8375-13d46bc83ea0",
-                "4c73f64b-7b88-482e-8a56-ba6830537b9a",
-                "39c306ee-9f32-400d-b7d1-3c04c251ad80"
+                "d70ad0a4-775c-4756-866d-6bf8b8691d2c",
+                "863bc0cb-2242-4b23-839e-61046feb6050",
+                "840bd878-f3ac-462d-95a7-ed362d55f73d"
               ],
               "failures": [],
               "pending": [],
@@ -2173,7 +2173,7 @@
               "_timeout": 10000
             },
             {
-              "uuid": "b1954a2a-64a8-4ee0-901d-ef9543455b5c",
+              "uuid": "fbd92530-ec52-4c58-bf2a-3aeaf4e2a454",
               "title": "POST /projects/:id/employees",
               "fullFile": "/app/tests/project.test.js",
               "file": "/tests/project.test.js",
@@ -2191,8 +2191,8 @@
                   "context": null,
                   "code": "const userRes = await request(app)\n  .get('/users')\n  .set('Authorization', `Bearer ${adminToken}`);\n\nconst employee = userRes.body.users.find(u => u.role === 'employee');\nif (!employee) {\n  throw new Error('No employee found for project assignment tests');\n}\nemployeeId = employee.id;",
                   "err": {},
-                  "uuid": "c933414c-0830-4511-a163-0ca410c564e8",
-                  "parentUUID": "b1954a2a-64a8-4ee0-901d-ef9543455b5c",
+                  "uuid": "9f3a9bea-4b8a-45ec-b959-d44b505c430a",
+                  "parentUUID": "fbd92530-ec52-4c58-bf2a-3aeaf4e2a454",
                   "isHook": true,
                   "skipped": false
                 }
@@ -2212,8 +2212,8 @@
                   "context": null,
                   "code": "const res = await request(app)\n  .post(`/projects/${testProjectId}/employees`)\n  .set('Authorization', `Bearer ${adminToken}`)\n  .send({\n    employeeIds: [employeeId]\n  });\nexpect(res.status).to.equal(200);",
                   "err": {},
-                  "uuid": "efe38f50-78a1-401c-a8fe-30ba3aa0983c",
-                  "parentUUID": "b1954a2a-64a8-4ee0-901d-ef9543455b5c",
+                  "uuid": "42f1d696-8ce1-45d9-bde6-df7a035f0811",
+                  "parentUUID": "fbd92530-ec52-4c58-bf2a-3aeaf4e2a454",
                   "isHook": false,
                   "skipped": false
                 },
@@ -2230,8 +2230,8 @@
                   "context": null,
                   "code": "const res = await request(app)\n  .post(`/projects/${testProjectId}/employees`)\n  .set('Authorization', `Bearer ${adminToken}`)\n  .send({\n    employeeIds: []\n  });\nexpect(res.status).to.equal(200);",
                   "err": {},
-                  "uuid": "9707f2a7-d786-41c0-bf3c-037892c6270b",
-                  "parentUUID": "b1954a2a-64a8-4ee0-901d-ef9543455b5c",
+                  "uuid": "c97939e1-8721-4032-bd3c-75e6a1a59b62",
+                  "parentUUID": "fbd92530-ec52-4c58-bf2a-3aeaf4e2a454",
                   "isHook": false,
                   "skipped": false
                 },
@@ -2248,8 +2248,8 @@
                   "context": null,
                   "code": "const res = await request(app)\n  .post(`/projects/${testProjectId}/employees`)\n  .set('Authorization', `Bearer ${adminToken}`)\n  .send({\n    employeeIds: [99999]\n  });\nexpect(res.status).to.equal(400);",
                   "err": {},
-                  "uuid": "29717137-3f4b-4ca8-9052-fddc9028c993",
-                  "parentUUID": "b1954a2a-64a8-4ee0-901d-ef9543455b5c",
+                  "uuid": "97826f76-32fa-420f-86ed-160d9e0ca3e4",
+                  "parentUUID": "fbd92530-ec52-4c58-bf2a-3aeaf4e2a454",
                   "isHook": false,
                   "skipped": false
                 },
@@ -2266,18 +2266,18 @@
                   "context": null,
                   "code": "const res = await request(app)\n  .post(`/projects/${testProjectId}/employees`)\n  .set('Authorization', `Bearer ${employeeToken}`)\n  .send({\n    employeeIds: [employeeId]\n  });\nexpect(res.status).to.equal(403);",
                   "err": {},
-                  "uuid": "15b6cf57-2774-4227-879d-b4340fdf4bee",
-                  "parentUUID": "b1954a2a-64a8-4ee0-901d-ef9543455b5c",
+                  "uuid": "99a232f9-8f0b-4acb-b3e7-7242d298892c",
+                  "parentUUID": "fbd92530-ec52-4c58-bf2a-3aeaf4e2a454",
                   "isHook": false,
                   "skipped": false
                 }
               ],
               "suites": [],
               "passes": [
-                "efe38f50-78a1-401c-a8fe-30ba3aa0983c",
-                "9707f2a7-d786-41c0-bf3c-037892c6270b",
-                "29717137-3f4b-4ca8-9052-fddc9028c993",
-                "15b6cf57-2774-4227-879d-b4340fdf4bee"
+                "42f1d696-8ce1-45d9-bde6-df7a035f0811",
+                "c97939e1-8721-4032-bd3c-75e6a1a59b62",
+                "97826f76-32fa-420f-86ed-160d9e0ca3e4",
+                "99a232f9-8f0b-4acb-b3e7-7242d298892c"
               ],
               "failures": [],
               "pending": [],
@@ -2288,7 +2288,7 @@
               "_timeout": 10000
             },
             {
-              "uuid": "76e79d40-0cdc-4082-bf35-13c3728c791a",
+              "uuid": "45abb558-cb2a-46d2-bbbd-37cb0f01d25a",
               "title": "DELETE /projects/:id",
               "fullFile": "/app/tests/project.test.js",
               "file": "/tests/project.test.js",
@@ -2299,7 +2299,7 @@
                   "title": "should delete a project as admin",
                   "fullTitle": "Project API DELETE /projects/:id should delete a project as admin",
                   "timedOut": false,
-                  "duration": 4,
+                  "duration": 11,
                   "state": "passed",
                   "speed": "fast",
                   "pass": true,
@@ -2308,8 +2308,8 @@
                   "context": null,
                   "code": "const res = await request(app)\n  .delete(`/projects/${testProjectId}`)\n  .set('Authorization', `Bearer ${adminToken}`);\nexpect(res.status).to.equal(200);",
                   "err": {},
-                  "uuid": "014e2b20-e908-4ae2-a3bf-2d4adce13430",
-                  "parentUUID": "76e79d40-0cdc-4082-bf35-13c3728c791a",
+                  "uuid": "7a87886e-ca4a-46db-bc3f-04baf891a6d3",
+                  "parentUUID": "45abb558-cb2a-46d2-bbbd-37cb0f01d25a",
                   "isHook": false,
                   "skipped": false
                 },
@@ -2317,7 +2317,7 @@
                   "title": "should return 404 when deleting non-existent project",
                   "fullTitle": "Project API DELETE /projects/:id should return 404 when deleting non-existent project",
                   "timedOut": false,
-                  "duration": 3,
+                  "duration": 4,
                   "state": "passed",
                   "speed": "fast",
                   "pass": true,
@@ -2326,8 +2326,8 @@
                   "context": null,
                   "code": "const res = await request(app)\n  .delete(`/projects/${testProjectId}`)\n  .set('Authorization', `Bearer ${adminToken}`);\nexpect(res.status).to.equal(404);",
                   "err": {},
-                  "uuid": "19b2017c-6a7b-40ff-9583-dffaeeb0d65c",
-                  "parentUUID": "76e79d40-0cdc-4082-bf35-13c3728c791a",
+                  "uuid": "a0a6f7dd-f502-4fac-ab8d-89f5acc9e968",
+                  "parentUUID": "45abb558-cb2a-46d2-bbbd-37cb0f01d25a",
                   "isHook": false,
                   "skipped": false
                 },
@@ -2344,22 +2344,22 @@
                   "context": null,
                   "code": "// Create a new project first\nconst createRes = await request(app)\n  .post('/projects')\n  .set('Authorization', `Bearer ${adminToken}`)\n  .send({\n    name: 'To Delete Project',\n    description: 'This project will be used for delete test'\n  });\nconst projectId = createRes.body.project.id;\nconst res = await request(app)\n  .delete(`/projects/${projectId}`)\n  .set('Authorization', `Bearer ${employeeToken}`);\nexpect(res.status).to.equal(403);",
                   "err": {},
-                  "uuid": "7510081c-943a-43a3-beb5-3e9b1ef4a257",
-                  "parentUUID": "76e79d40-0cdc-4082-bf35-13c3728c791a",
+                  "uuid": "6deb383c-5dd1-438f-ba5c-95e88b73564e",
+                  "parentUUID": "45abb558-cb2a-46d2-bbbd-37cb0f01d25a",
                   "isHook": false,
                   "skipped": false
                 }
               ],
               "suites": [],
               "passes": [
-                "014e2b20-e908-4ae2-a3bf-2d4adce13430",
-                "19b2017c-6a7b-40ff-9583-dffaeeb0d65c",
-                "7510081c-943a-43a3-beb5-3e9b1ef4a257"
+                "7a87886e-ca4a-46db-bc3f-04baf891a6d3",
+                "a0a6f7dd-f502-4fac-ab8d-89f5acc9e968",
+                "6deb383c-5dd1-438f-ba5c-95e88b73564e"
               ],
               "failures": [],
               "pending": [],
               "skipped": [],
-              "duration": 16,
+              "duration": 24,
               "root": false,
               "rootEmpty": false,
               "_timeout": 10000
@@ -2375,7 +2375,7 @@
           "_timeout": 10000
         },
         {
-          "uuid": "9595f5eb-4c1c-4de1-aa19-8be0db95667e",
+          "uuid": "60bc0820-f4a3-4bd7-b419-900762dfa2be",
           "title": "User API",
           "fullFile": "/app/tests/user.test.js",
           "file": "/tests/user.test.js",
@@ -2384,7 +2384,7 @@
               "title": "\"before all\" hook in \"User API\"",
               "fullTitle": "User API \"before all\" hook in \"User API\"",
               "timedOut": false,
-              "duration": 491,
+              "duration": 521,
               "state": null,
               "speed": null,
               "pass": false,
@@ -2393,8 +2393,8 @@
               "context": null,
               "code": "// Drop and recreate schema to ensure clean state\nawait db.sequelize.query('DROP SCHEMA IF EXISTS public CASCADE;');\nawait db.sequelize.query('CREATE SCHEMA public;');\nawait db.sequelize.sync({ force: true });\n// Создаем администратора и получаем токен\nawait request(app)\n  .post('/register')\n  .send({\n    email: 'admin@example.com',\n    password: 'adminpassword',\n    firstName: 'Admin',\n    lastName: 'User',\n    middleName: 'Middle',\n    birthDate: '1980-01-01',\n    phone: '+987654321',\n    programmingLanguage: 'N/A',\n    role: 'admin',\n    secretWord: process.env.SECRET_WORD\n  });\nconst adminRes = await request(app)\n  .post('/login')\n  .send({\n    email: 'admin@example.com',\n    password: 'adminpassword'\n  });\nadminToken = adminRes.body.token;\n// Создаем нескольких сотрудников\nconst usersData = [\n  {\n    email: 'employee1@example.com',\n    password: 'password123',\n    firstName: 'John',\n    lastName: 'Doe',\n    middleName: 'Middle',\n    birthDate: '1990-01-01',\n    phone: '+123456789',\n    programmingLanguage: 'JavaScript',\n    country: 'USA',\n    mentorName: 'Mentor A',\n    englishLevel: 'Intermediate',\n    registrationDate: '2021-01-01'\n  },\n  {\n    email: 'employee2@example.com',\n    password: 'password123',\n    firstName: 'Jane',\n    lastName: 'Smith',\n    middleName: 'Middle',\n    birthDate: '1992-02-02',\n    phone: '+987654321',\n    programmingLanguage: 'Python',\n    country: 'UK',\n    mentorName: 'Mentor B',\n    englishLevel: 'Advanced',\n    registrationDate: '2021-02-01'\n  },\n  {\n    email: 'employee3@example.com',\n    password: 'password123',\n    firstName: 'Alice',\n    lastName: 'Johnson',\n    middleName: 'Middle',\n    birthDate: '1995-03-03',\n    phone: '+111222333',\n    programmingLanguage: 'Java',\n    country: 'Canada',\n    mentorName: 'Mentor A',\n    englishLevel: 'Beginner',\n    registrationDate: '2021-03-01'\n  }\n  // Добавьте больше сотрудников для тестирования пагинации\n];\nfor (const userData of usersData) {\n  await request(app)\n    .post('/users')\n    .set('Authorization', `Bearer ${adminToken}`)\n    .send({\n      ...userData,\n      role: 'employee'\n    });\n}\n// Получаем токен для одного из сотрудников\nconst employeeRes = await request(app)\n  .post('/login')\n  .send({\n    email: 'employee1@example.com',\n    password: 'password123'\n  });\nemployeeToken = employeeRes.body.token;",
               "err": {},
-              "uuid": "af496ea8-accf-48af-8eea-7e42d8c4b166",
-              "parentUUID": "9595f5eb-4c1c-4de1-aa19-8be0db95667e",
+              "uuid": "06eda30b-69f2-4774-b7bb-b1dcd97aacf8",
+              "parentUUID": "60bc0820-f4a3-4bd7-b419-900762dfa2be",
               "isHook": true,
               "skipped": false
             }
@@ -2403,7 +2403,7 @@
           "tests": [],
           "suites": [
             {
-              "uuid": "0c3ea73a-0a2c-4a00-85a8-a195ba8e9b6c",
+              "uuid": "14aac54a-5304-4ee1-93f7-9e72d956fbce",
               "title": "GET /users",
               "fullFile": "/app/tests/user.test.js",
               "file": "/tests/user.test.js",
@@ -2423,8 +2423,8 @@
                   "context": null,
                   "code": "const res = await request(app)\n  .get('/users?page=1&limit=2')\n  .set('Authorization', `Bearer ${employeeToken}`);\nexpect(res.status).to.equal(200);\nexpect(res.body.users).to.be.an('array').that.has.lengthOf(2);\nexpect(res.body).to.have.property('total');\nexpect(res.body).to.have.property('page', 1);\nexpect(res.body).to.have.property('totalPages');",
                   "err": {},
-                  "uuid": "f3c6af5f-c05d-4430-ae9f-07b2f21b41fe",
-                  "parentUUID": "0c3ea73a-0a2c-4a00-85a8-a195ba8e9b6c",
+                  "uuid": "89701199-ec93-4563-9631-1542a048d692",
+                  "parentUUID": "14aac54a-5304-4ee1-93f7-9e72d956fbce",
                   "isHook": false,
                   "skipped": false
                 },
@@ -2441,8 +2441,8 @@
                   "context": null,
                   "code": "const res = await request(app)\n  .get('/users?firstName=Jane')\n  .set('Authorization', `Bearer ${employeeToken}`);\nexpect(res.status).to.equal(200);\nexpect(res.body.users).to.be.an('array');\nexpect(res.body.users[0]).to.have.property('firstName', 'Jane');",
                   "err": {},
-                  "uuid": "15a9ca6c-db34-4eed-85e2-100dd2784f2e",
-                  "parentUUID": "0c3ea73a-0a2c-4a00-85a8-a195ba8e9b6c",
+                  "uuid": "03364ed4-5180-4396-9393-842572e8504a",
+                  "parentUUID": "14aac54a-5304-4ee1-93f7-9e72d956fbce",
                   "isHook": false,
                   "skipped": false
                 },
@@ -2459,8 +2459,8 @@
                   "context": null,
                   "code": "const res = await request(app)\n  .get('/users?lastName=Johnson')\n  .set('Authorization', `Bearer ${employeeToken}`);\nexpect(res.status).to.equal(200);\nexpect(res.body.users).to.be.an('array');\nexpect(res.body.users[0]).to.have.property('lastName', 'Johnson');",
                   "err": {},
-                  "uuid": "9d236fe2-8c5d-42b1-8692-3f6526835d6e",
-                  "parentUUID": "0c3ea73a-0a2c-4a00-85a8-a195ba8e9b6c",
+                  "uuid": "2127610d-0e62-4989-baae-fc468efc23eb",
+                  "parentUUID": "14aac54a-5304-4ee1-93f7-9e72d956fbce",
                   "isHook": false,
                   "skipped": false
                 },
@@ -2468,7 +2468,7 @@
                   "title": "should sort users by programmingLanguage in DESC order",
                   "fullTitle": "User API GET /users should sort users by programmingLanguage in DESC order",
                   "timedOut": false,
-                  "duration": 5,
+                  "duration": 4,
                   "state": "passed",
                   "speed": "fast",
                   "pass": true,
@@ -2477,8 +2477,8 @@
                   "context": null,
                   "code": "const res = await request(app)\n  .get('/users?sortBy=programmingLanguage&order=DESC')\n  .set('Authorization', `Bearer ${employeeToken}`);\nexpect(res.status).to.equal(200);\nexpect(res.body.users).to.be.an('array');\nexpect(res.body.users[0]).to.have.property('programmingLanguage', 'Python');",
                   "err": {},
-                  "uuid": "a279f250-c8fe-44f1-9d6e-4c346261d578",
-                  "parentUUID": "0c3ea73a-0a2c-4a00-85a8-a195ba8e9b6c",
+                  "uuid": "9181859a-84e7-4dd9-a9ae-ea9f3807f4e2",
+                  "parentUUID": "14aac54a-5304-4ee1-93f7-9e72d956fbce",
                   "isHook": false,
                   "skipped": false
                 },
@@ -2486,7 +2486,7 @@
                   "title": "should return validation error for invalid query parameters",
                   "fullTitle": "User API GET /users should return validation error for invalid query parameters",
                   "timedOut": false,
-                  "duration": 3,
+                  "duration": 2,
                   "state": "passed",
                   "speed": "fast",
                   "pass": true,
@@ -2495,8 +2495,8 @@
                   "context": null,
                   "code": "const res = await request(app)\n  .get('/users?page=-1&limit=0&sortBy=invalidField')\n  .set('Authorization', `Bearer ${employeeToken}`);\nexpect(res.status).to.equal(400);\nexpect(res.body).to.have.property('errors');\nexpect(res.body.errors).to.be.an('array');",
                   "err": {},
-                  "uuid": "cf20c872-d6d9-43f2-852c-e76b73137ce3",
-                  "parentUUID": "0c3ea73a-0a2c-4a00-85a8-a195ba8e9b6c",
+                  "uuid": "33708ab9-f089-47f2-a78f-525c9faec2d1",
+                  "parentUUID": "14aac54a-5304-4ee1-93f7-9e72d956fbce",
                   "isHook": false,
                   "skipped": false
                 },
@@ -2513,8 +2513,8 @@
                   "context": null,
                   "code": "const res = await request(app)\n  .get('/users?sortBy=englishLevel&order=ASC')\n  .set('Authorization', `Bearer ${adminToken}`);\nexpect(res.status).to.equal(200);\nexpect(res.body.users).to.be.an('array');\nexpect(res.body.users[0]).to.have.property('englishLevel', 'Advanced');",
                   "err": {},
-                  "uuid": "c9c322dc-deca-4c38-bedd-2f6c6c749ae4",
-                  "parentUUID": "0c3ea73a-0a2c-4a00-85a8-a195ba8e9b6c",
+                  "uuid": "29df7ed0-b04b-4c01-b0e7-ec096aae6550",
+                  "parentUUID": "14aac54a-5304-4ee1-93f7-9e72d956fbce",
                   "isHook": false,
                   "skipped": false
                 },
@@ -2531,26 +2531,26 @@
                   "context": null,
                   "code": "const res = await request(app)\n  .get('/users?firstName=Alice&mentorName=Mentor A')\n  .set('Authorization', `Bearer ${adminToken}`);\nexpect(res.status).to.equal(200);\nexpect(res.body.users).to.be.an('array').that.has.lengthOf(1);\nexpect(res.body.users[0]).to.have.property('firstName', 'Alice');\nexpect(res.body.users[0]).to.have.property('mentorName', 'Mentor A');",
                   "err": {},
-                  "uuid": "63397661-8ba4-4637-94e3-b3001e93df1a",
-                  "parentUUID": "0c3ea73a-0a2c-4a00-85a8-a195ba8e9b6c",
+                  "uuid": "644d22f7-b8b0-40d9-83ab-a5a9d88a447e",
+                  "parentUUID": "14aac54a-5304-4ee1-93f7-9e72d956fbce",
                   "isHook": false,
                   "skipped": false
                 }
               ],
               "suites": [],
               "passes": [
-                "f3c6af5f-c05d-4430-ae9f-07b2f21b41fe",
-                "15a9ca6c-db34-4eed-85e2-100dd2784f2e",
-                "9d236fe2-8c5d-42b1-8692-3f6526835d6e",
-                "a279f250-c8fe-44f1-9d6e-4c346261d578",
-                "cf20c872-d6d9-43f2-852c-e76b73137ce3",
-                "c9c322dc-deca-4c38-bedd-2f6c6c749ae4",
-                "63397661-8ba4-4637-94e3-b3001e93df1a"
+                "89701199-ec93-4563-9631-1542a048d692",
+                "03364ed4-5180-4396-9393-842572e8504a",
+                "2127610d-0e62-4989-baae-fc468efc23eb",
+                "9181859a-84e7-4dd9-a9ae-ea9f3807f4e2",
+                "33708ab9-f089-47f2-a78f-525c9faec2d1",
+                "29df7ed0-b04b-4c01-b0e7-ec096aae6550",
+                "644d22f7-b8b0-40d9-83ab-a5a9d88a447e"
               ],
               "failures": [],
               "pending": [],
               "skipped": [],
-              "duration": 31,
+              "duration": 29,
               "root": false,
               "rootEmpty": false,
               "_timeout": 10000

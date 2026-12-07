@@ -28,6 +28,7 @@ build/
 
 # Test coverage
 coverage/
+test-reports/
 frontend/test-results/
 frontend/playwright-report/
 

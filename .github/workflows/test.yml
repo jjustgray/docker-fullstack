@@ -9,6 +9,8 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
 
     steps:
       - name: Checkout code
@@ -27,27 +29,71 @@ jobs:
         if: always()
         run: docker compose --profile ci down -v
 
-      - name: Remove node_modules created by Docker
-        if: github.ref == 'refs/heads/main'
-        run: sudo rm -rf node_modules
+      - name: Upload API test report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: api-test-report
+          path: test-reports/api/
+          if-no-files-found: warn
+          retention-days: 14
+
+  e2e:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup E2E environment files
+        run: |
+          cp .env.example .env
+          cp .env.e2e.example .env.e2e
+
+      - name: Run frontend smoke tests
+        run: docker compose --profile e2e up --build --abort-on-container-exit --exit-code-from playwright
+
+      - name: Cleanup
+        if: always()
+        run: docker compose --profile e2e down -v
+
+      - name: Upload frontend smoke test report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: frontend-smoke-report
+          path: |
+            frontend/playwright-report/
+            frontend/test-results/
+          if-no-files-found: warn
+          retention-days: 14
+
+  deploy-docs:
+    if: github.ref == 'refs/heads/main'
+    needs: [test, e2e]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
 
       - name: Set up Node.js (for Swagger build)
-        if: github.ref == 'refs/heads/main'
         uses: actions/setup-node@v4
         with:
-          node-version: '18'
+          node-version: '22'
           cache: 'npm'
 
       - name: Install dependencies (for Swagger build)
-        if: github.ref == 'refs/heads/main'
         run: npm ci
 
       - name: Build Swagger documentation
-        if: github.ref == 'refs/heads/main'
         run: npm run build:swagger
 
       - name: Deploy to GitHub Pages
-        if: github.ref == 'refs/heads/main'
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}

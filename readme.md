@@ -217,7 +217,7 @@ Run the frontend smoke tests against the API and database:
 docker compose --profile e2e run --build --rm playwright
 ```
 
-The Playwright suite runs in Docker and checks successful/failed login plus API-backed employee, project, and profile pages. The E2E frontend and API use `.env.e2e` and communicate over the Compose network. These smoke tests do not create or delete application records.
+The Playwright suite runs in Docker and checks successful/failed login plus API-backed employee, project, and profile pages. It also creates a project, creates and assigns two employees, and verifies project deletion. Test-created employees and projects are cleaned up automatically. The E2E frontend and API use `.env.e2e` and communicate over the Compose network.
 
 ### Docker Compose Profiles
 
@@ -452,20 +452,17 @@ Access the interactive API documentation at [http://localhost:3000/api-docs](htt
 
 ## Continuous Integration
 
-This project uses GitHub Actions for automated testing and documentation deployment. Tests run automatically on:
+This project uses GitHub Actions for automated API/E2E testing and documentation deployment. Tests run automatically on:
 - Push to `main` or `develop` branches
 - Pull requests to `main` or `develop` branches
 
-The CI workflow uses Docker Compose with the `ci` profile:
-1. Sets up environment files
-2. Runs tests in isolated Docker containers using `docker compose --profile ci up`
-3. Automatically cleans up containers and volumes
-4. Generates Swagger documentation (only on `main` branch)
-5. Deploys documentation to GitHub Pages in the `docs/` folder (only on `main` branch)
+The CI workflow runs the API suite with the `ci` profile and frontend smoke tests with the `e2e` profile. Both suites upload downloadable HTML reports (`api-test-report` and `frontend-smoke-report`) as workflow artifacts, including when tests fail. Download an artifact from the completed workflow run and open its `index.html` locally.
+
+Containers and volumes are cleaned up automatically. Swagger documentation is built and deployed to GitHub Pages only on `main`, after both test suites pass.
 
 This approach ensures consistency between local development and CI environments, as both use the same Docker Compose configuration.
 
-The generated documentation is automatically published to GitHub Pages at `https://<username>.github.io/<repo>/docs/` after successful test runs on the main branch.
+The generated documentation is automatically published to GitHub Pages at `https://<username>.github.io/<repo>/docs/` after successful API and frontend test runs on the main branch.
 
 You can view the test status in the repository's Actions tab.
 

@@ -28,6 +28,8 @@ build/
 
 # Test coverage
 coverage/
+frontend/test-results/
+frontend/playwright-report/
 
 # Generated documentation
 swagger.json

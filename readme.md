@@ -212,21 +212,22 @@ docker compose --profile ci down -v
 ```
 
 #### E2E Testing Mode
-Run end-to-end tests (requires Playwright setup):
+Run the frontend smoke tests against the API and database:
 ```bash
-docker compose --profile e2e up --abort-on-container-exit --exit-code-from playwright
+docker compose --profile e2e run --build --rm playwright
 ```
 
-> Note: The `playwright` service in `docker-compose.yml` currently uses a placeholder command that exits with an error. Playwright is not configured by default. Before using the `e2e` profile, configure Playwright in the frontend and add a `test:e2e` script to `frontend/package.json` that runs your E2E tests. Until this is done, running the E2E profile will fail as expected.
+The Playwright suite runs in Docker and checks successful/failed login plus API-backed employee, project, and profile pages. The E2E frontend and API use `.env.e2e` and communicate over the Compose network. These smoke tests do not create or delete application records.
+
 ### Docker Compose Profiles
 
-The application supports three profiles for different use cases:
+The application supports these profiles for different use cases:
 
 | Profile | Services | Use Case |
 |---------|----------|----------|
 | `dev` | app, frontend, db | Local development with hot reload |
 | `ci` | app, db, test | Automated testing in CI/CD pipelines |
-| `e2e` | app, frontend, db, playwright | End-to-end testing |
+| `e2e` | app-e2e, frontend-e2e, db, playwright | Frontend/API end-to-end tests |
 
 ### Common Docker Commands
 

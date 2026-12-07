@@ -22,6 +22,25 @@ services:
     profiles:
       - dev
       - ci
+
+  app-e2e:
+    build: .
+    env_file:
+      - .env.e2e
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - ./:/app
+      - /app/node_modules
+    command: npm run dev
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    profiles:
       - e2e
 
   frontend:
@@ -41,6 +60,30 @@ services:
       - /app/node_modules
     profiles:
       - dev
+
+  frontend-e2e:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.dev
+    env_file:
+      - .env.e2e
+    environment:
+      VITE_API_URL: http://app-e2e:3000
+    depends_on:
+      app-e2e:
+        condition: service_healthy
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    expose:
+      - "5173"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:5173').then((r) => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 2s
+      timeout: 5s
+      retries: 20
+      start_period: 5s
+    profiles:
       - e2e
 
   db:
@@ -77,26 +120,24 @@ services:
       - ci
 
   # Playwright E2E testing service
-  # Note: Requires 'test:e2e' script in frontend/package.json
-  # Add to frontend/package.json: "test:e2e": "playwright test"
   playwright:
     build:
       context: ./frontend
-      dockerfile: Dockerfile.dev
+      dockerfile: Dockerfile.playwright
     container_name: my_playwright
     env_file:
       - .env.e2e
+    environment:
+      E2E_BASE_URL: http://frontend-e2e:5173
     depends_on:
-      app:
+      app-e2e:
         condition: service_healthy
-      frontend:
-        condition: service_started
+      frontend-e2e:
+        condition: service_healthy
     volumes:
       - ./frontend:/app
       - /app/node_modules
-    # Update this command based on your E2E test setup
-    # Using 'exit 1' to fail explicitly if E2E tests are not configured
-    command: sh -c "echo 'E2E tests not configured. Add test:e2e script to frontend/package.json' && exit 1"
+    command: npm run test:e2e
     profiles:
       - e2e
 

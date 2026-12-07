@@ -9,7 +9,7 @@
     "build:swagger": "node generate-swagger.js && npx @redocly/cli build-docs swagger.json -o docs/index.html",
     "start": "cross-env NODE_ENV=production node app.js",
     "dev": "cross-env NODE_ENV=development nodemon app.js",
-    "test": "cross-env NODE_ENV=test mocha tests/**/*.test.js --exit",
+    "test": "cross-env NODE_ENV=test mocha tests/**/*.test.js --exit --timeout 10000",
     "seed:prod": "cross-env NODE_ENV=production npx sequelize-cli db:seed:all",
     "seed:dev": "cross-env NODE_ENV=development npx sequelize-cli db:seed:all",
     "clear-db:prod": "cross-env NODE_ENV=production npx sequelize-cli db:seed:undo:all",

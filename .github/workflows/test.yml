@@ -15,7 +15,7 @@ jobs:
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       - name: Setup environment files
         run: |
@@ -32,7 +32,7 @@ jobs:
 
       - name: Upload API report for Pages deployment
         if: always() && github.ref == 'refs/heads/main'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: pages-api-report-transfer
           path: test-reports/api/
@@ -47,7 +47,7 @@ jobs:
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       - name: Setup E2E environment files
         run: |
@@ -63,7 +63,7 @@ jobs:
 
       - name: Upload frontend report for Pages deployment
         if: always() && github.ref == 'refs/heads/main'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: pages-frontend-report-transfer
           path: frontend/playwright-report/
@@ -80,10 +80,10 @@ jobs:
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       - name: Set up Node.js (for Swagger build)
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v6
         with:
           node-version: '22'
           cache: 'npm'
@@ -95,13 +95,13 @@ jobs:
         run: npm run build:swagger
 
       - name: Download API report
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v7
         with:
           name: pages-api-report-transfer
           path: docs/test-reports/api
 
       - name: Download frontend report
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v7
         with:
           name: pages-frontend-report-transfer
           path: docs/test-reports/frontend

@@ -447,7 +447,7 @@ Access the interactive API documentation at [http://localhost:3000/api-docs](htt
 - **`npm run dev`**: Runs the app in development mode with hot reloading.
 - **`npm start`**: Runs the app in production mode.
 - **`npm test`**: Runs test cases for the application.
-- **`npm run build:swagger`**: Generates static HTML Swagger documentation in the `docs/` folder.
+- **`npm run build:swagger`**: Generates static HTML Swagger documentation at `docs/api-docs.html`.
 - **`npm run lint`**: Lints the project files to enforce consistent code style.
 
 ## Continuous Integration
@@ -456,9 +456,11 @@ This project uses GitHub Actions for automated API/E2E testing and documentation
 - Push to `main` or `develop` branches
 - Pull requests to `main` or `develop` branches
 
-The CI workflow runs the API suite with the `ci` profile and frontend smoke tests with the `e2e` profile. On `main`, their HTML reports are published alongside the Swagger documentation on GitHub Pages, including when tests fail:
+The CI workflow runs the API suite with the `ci` profile and frontend smoke tests with the `e2e` profile. The GitHub Pages homepage shows links to the latest reports and Swagger documentation. On `main`, the HTML reports are published after every run, including when tests fail:
 - API report: [Mochawesome](https://jjustgray.github.io/docker-fullstack/test-reports/api/api-report.html)
 - Frontend report: [Playwright](https://jjustgray.github.io/docker-fullstack/test-reports/frontend/index.html)
+- Report homepage: [Test reports](https://jjustgray.github.io/docker-fullstack/)
+- API documentation: [Swagger](https://jjustgray.github.io/docker-fullstack/api-docs.html)
 
 Reports are transferred between CI jobs automatically and are not intended to be downloaded from the Actions run. Containers and volumes are cleaned up automatically. Swagger documentation and reports are deployed only from `main`.
 

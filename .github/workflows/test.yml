@@ -106,6 +106,13 @@ jobs:
           name: pages-frontend-report-transfer
           path: docs/test-reports/frontend
 
+      - name: Verify published report files
+        run: |
+          test -s docs/index.html
+          test -s docs/test-reports/api/api-report.html
+          test -s docs/test-reports/frontend/index.html
+          test -s docs/api-docs.html
+
       - name: Deploy to GitHub Pages
         uses: peaceiris/actions-gh-pages@v4
         with:

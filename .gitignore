@@ -34,6 +34,7 @@ frontend/playwright-report/
 
 # Generated documentation
 swagger.json
+docs/api-docs.html
 
 # Frontend build artifacts (if built in development)
 frontend/dist/

@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <title>Docker Fullstack | Test reports</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        font-family: system-ui, sans-serif;
+        background: #f4f7fb;
+        color: #172033;
+      }
+
+      body {
+        box-sizing: border-box;
+        margin: 0;
+        min-height: 100vh;
+        padding: 4rem 1.5rem;
+      }
+
+      main {
+        margin: 0 auto;
+        max-width: 860px;
+      }
+
+      h1 {
+        margin-bottom: 0.5rem;
+        font-size: clamp(2rem, 5vw, 3rem);
+      }
+
+      .intro {
+        color: #536179;
+        line-height: 1.6;
+      }
+
+      .reports {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 1rem;
+        margin: 2rem 0;
+      }
+
+      .report {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.75rem;
+        padding: 1.5rem;
+        border: 1px solid #d8e0ec;
+        border-radius: 0.75rem;
+        background: #fff;
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .report:hover,
+      .report:focus-visible {
+        border-color: #2563eb;
+        outline: 2px solid #2563eb;
+        outline-offset: 2px;
+      }
+
+      .report h2,
+      .report p {
+        margin: 0;
+      }
+
+      .report p {
+        color: #536179;
+        line-height: 1.5;
+      }
+
+      .open {
+        margin-top: auto;
+        color: #1d4ed8;
+        font-weight: 700;
+      }
+
+      .docs {
+        display: inline-block;
+        margin-top: 0.5rem;
+        color: #1d4ed8;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          background: #111827;
+          color: #f3f4f6;
+        }
+
+        .intro,
+        .report p {
+          color: #c1ccdc;
+        }
+
+        .report {
+          border-color: #3b4658;
+          background: #1f2937;
+        }
+
+        .open,
+        .docs {
+          color: #93c5fd;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p>Docker Fullstack</p>
+      <h1>Test reports</h1>
+      <p class="intro">Latest API and frontend smoke test reports published from the main branch.</p>
+      <section class="reports" aria-label="Test reports">
+        <a class="report" href="./test-reports/api/api-report.html">
+          <h2>API tests</h2>
+          <p>Backend test results and suite details.</p>
+          <span class="open">Open API report</span>
+        </a>
+        <a class="report" href="./test-reports/frontend/index.html">
+          <h2>Frontend smoke tests</h2>
+          <p>Playwright UI tests that verify API-backed user flows.</p>
+          <span class="open">Open frontend report</span>
+        </a>
+      </section>
+      <a class="docs" href="./api-docs.html">API documentation (Swagger)</a>
+    </main>
+  </body>
+</html>

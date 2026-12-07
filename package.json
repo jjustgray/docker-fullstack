@@ -6,7 +6,7 @@
   "scripts": {
     "build-prod": "npm ci && npm run clear-db:prod && npm run migrate:prod && npm run seed:prod",
     "build-dev": "npm ci && npm run migrate:dev && npm run seed:dev",
-    "build:swagger": "node generate-swagger.js && npx @redocly/cli build-docs swagger.json -o docs/index.html",
+    "build:swagger": "node generate-swagger.js && npx @redocly/cli build-docs swagger.json -o docs/api-docs.html",
     "start": "cross-env NODE_ENV=production node app.js",
     "dev": "cross-env NODE_ENV=development nodemon app.js",
     "test": "cross-env NODE_ENV=test mocha tests/**/*.test.js --exit --timeout 10000",

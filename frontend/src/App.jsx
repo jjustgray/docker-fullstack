@@ -12,11 +12,13 @@ import NotificationsPage from './pages/NotificationsPage';
 import MyProfilePage from './pages/MyProfilePage';
 import ProjectsPage from './pages/ProjectsPage';
 import NotFoundPage from './pages/NotFoundPage';
+import { Toaster } from './components/ui/toaster';
 
 function App() {
   return (
     <BrowserRouter>
       <AuthProvider>
+        <Toaster />
         <Routes>
           <Route path="/login" element={<LoginPage />} />
           <Route path="/register" element={<RegisterPage />} />

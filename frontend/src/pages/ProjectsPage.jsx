@@ -358,6 +358,7 @@ export default function ProjectsPage() {
                       size="sm"
                       onClick={() => handleDelete(project.id)}
                       className="text-destructive hover:text-destructive"
+                      aria-label="Delete project"
                     >
                       <Trash2 className="h-4 w-4" />
                     </Button>

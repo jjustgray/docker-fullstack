@@ -457,8 +457,8 @@ This project uses GitHub Actions for automated API/E2E testing and documentation
 - Pull requests to `main` or `develop` branches
 
 The CI workflow runs the API suite with the `ci` profile and frontend smoke tests with the `e2e` profile. On `main`, their HTML reports are published alongside the Swagger documentation on GitHub Pages, including when tests fail:
-- API report: `https://<username>.github.io/<repo>/docs/test-reports/api/api-report.html`
-- Frontend report: `https://<username>.github.io/<repo>/docs/test-reports/frontend/index.html`
+- API report: [Mochawesome](https://jjustgray.github.io/docker-fullstack/test-reports/api/api-report.html)
+- Frontend report: [Playwright](https://jjustgray.github.io/docker-fullstack/test-reports/frontend/index.html)
 
 Reports are transferred between CI jobs automatically and are not intended to be downloaded from the Actions run. Containers and volumes are cleaned up automatically. Swagger documentation and reports are deployed only from `main`.
 

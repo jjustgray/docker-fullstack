@@ -227,7 +227,7 @@ The application supports these profiles for different use cases:
 |---------|----------|----------|
 | `dev` | app, frontend, db | Local development with hot reload |
 | `ci` | app, db, test | Automated testing in CI/CD pipelines |
-| `e2e` | app-e2e, frontend-e2e, db, playwright | Frontend/API end-to-end tests |
+| `e2e` | app-e2e, frontend-e2e, db-e2e, playwright | Isolated frontend/API end-to-end tests |
 
 ### Common Docker Commands
 
@@ -427,16 +427,14 @@ This application provides multiple deployment options:
 
 📖 **[Read the Complete Deployment Guide](DEPLOY.md)** for step-by-step instructions, troubleshooting, and best practices.
 
-### Legacy Docker Setup (Old Method)
-
-For backward compatibility, you can still use the old method without profiles:
+### Legacy Docker Setup
 
 ```bash
-# Start all services
-docker compose up --build
+# Start the development services
+docker compose --profile dev up --build
 ```
 
-However, it's recommended to use the profile-based approach described in the "Quick Start with Docker" section above for better control and CI integration.
+All services now require a Compose profile, so plain `docker compose up --build` starts no services. Use the profile-based commands above to select the services you need.
 
 ## API Documentation
 

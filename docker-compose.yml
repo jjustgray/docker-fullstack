@@ -27,8 +27,10 @@ services:
     build: .
     env_file:
       - .env.e2e
+    environment:
+      DB_HOST: db-e2e
     depends_on:
-      db:
+      db-e2e:
         condition: service_healthy
     volumes:
       - ./:/app
@@ -101,6 +103,20 @@ services:
     profiles:
       - dev
       - ci
+
+  db-e2e:
+    image: postgres:16
+    container_name: my_db_e2e
+    env_file:
+      - .env.e2e
+    volumes:
+      - db_e2e_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    profiles:
       - e2e
 
   test:
@@ -143,3 +159,4 @@ services:
 
 volumes:
   db_data:
+  db_e2e_data:

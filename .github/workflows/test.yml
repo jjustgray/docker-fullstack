@@ -61,6 +61,17 @@ jobs:
         if: always()
         run: docker compose --profile e2e down -v
 
+      - name: Upload Playwright failure diagnostics
+        if: failure()
+        uses: actions/upload-artifact@v6
+        with:
+          name: playwright-failure-diagnostics
+          path: |
+            frontend/playwright-report/
+            frontend/test-results/
+          if-no-files-found: ignore
+          retention-days: 7
+
       - name: Upload frontend report for Pages deployment
         if: always() && github.ref == 'refs/heads/main'
         uses: actions/upload-artifact@v6

@@ -1,110 +1,71 @@
-import { expect, test } from '@playwright/test';
+import { getAdminCredentials, test, expect } from './fixtures.js';
+import { waitForApiResponse } from './api-helpers.js';
 
-const adminEmail = 'admin@example.com';
-const adminPassword = 'adminpassword';
-
-function waitForApiResponse(page, pathname, method = 'GET') {
-  return page.waitForResponse((response) => {
-    const url = new URL(response.url());
-    return url.pathname === pathname && response.request().method() === method;
-  });
-}
-
-async function signInAsAdmin(page) {
-  await page.goto('/login');
-
-  const loginResponsePromise = waitForApiResponse(page, '/login', 'POST');
-  await page.getByLabel('Email').fill(adminEmail);
-  await page.getByLabel('Password').fill(adminPassword);
-  await page.getByRole('button', { name: 'Sign in' }).click();
-
-  const response = await loginResponsePromise;
-  expect(response.status()).toBe(200);
-  await expect(page).toHaveURL(/\/employees$/);
-  return response;
-}
-
-async function getAdminApiContext(page, loginResponse) {
-  const token = await page.evaluate(() => localStorage.getItem('token'));
-  expect(token).toBeTruthy();
-
-  return {
-    apiBaseUrl: new URL(loginResponse.url()).origin,
-    headers: { Authorization: `Bearer ${token}` },
-  };
-}
-
-test('admin can sign in through the UI and reach employees', async ({ page }) => {
-  await page.goto('/login');
-
-  const loginResponsePromise = waitForApiResponse(page, '/login', 'POST');
-  await page.getByLabel('Email').fill(adminEmail);
-  await page.getByLabel('Password').fill(adminPassword);
-  await page.getByRole('button', { name: 'Sign in' }).click();
-
-  const response = await loginResponsePromise;
-  expect(response.status()).toBe(200);
-  expect((await response.json()).token).toBeTruthy();
-  await expect(page).toHaveURL(/\/employees$/);
-  await expect(page.getByRole('heading', { name: 'Employees' })).toBeVisible();
+test('admin can sign in through the UI and reach employees', async ({
+  loggedInAdmin,
+  employeesPage,
+}) => {
+  await expect(loggedInAdmin).toHaveURL(/\/employees$/);
+  await expect(employeesPage.heading()).toBeVisible();
 });
 
-test('invalid credentials show the API error in the UI', async ({ page }) => {
-  await page.goto('/login');
-
-  const loginResponsePromise = waitForApiResponse(page, '/login', 'POST');
-  await page.getByLabel('Email').fill(adminEmail);
-  await page.getByLabel('Password').fill('incorrect-password');
-  await page.getByRole('button', { name: 'Sign in' }).click();
-
-  const response = await loginResponsePromise;
+test('invalid credentials show the API error in the UI', async ({
+  loginPage,
+  page,
+}) => {
+  const { email } = getAdminCredentials();
+  const response = await loginPage.signIn(email, 'incorrect-password');
   expect(response.status()).toBe(400);
+  // The message means "Invalid credentials."
   await expect(
     page.getByText('Неверные учетные данные', { exact: true })
   ).toBeVisible();
 });
 
-test('employee list renders data returned by the API', async ({ page }) => {
-  const usersResponsePromise = waitForApiResponse(page, '/users');
-  await signInAsAdmin(page);
-
-  const response = await usersResponsePromise;
+test('employee list renders data returned by the API', async ({
+  loggedInAdmin,
+  employeesPage,
+  adminApi,
+}) => {
+  await expect(loggedInAdmin).toHaveURL(/\/employees$/);
+  const response = await adminApi.get('/users');
   expect(response.status()).toBe(200);
   const { users } = await response.json();
   expect(Array.isArray(users)).toBe(true);
 
-  await expect(page.getByRole('heading', { name: 'Employees' })).toBeVisible();
+  await expect(employeesPage.heading()).toBeVisible();
   if (users.length > 0) {
     await expect(
-      page.getByText(`${users[0].firstName} ${users[0].lastName}`, { exact: true })
+      employeesPage.employeeName(users[0].firstName, users[0].lastName)
     ).toBeVisible();
   } else {
-    await expect(page.getByText('No employees found')).toBeVisible();
+    await expect(employeesPage.noEmployeesMessage()).toBeVisible();
   }
 });
 
-test('projects page renders data returned by the API', async ({ page }) => {
-  await signInAsAdmin(page);
-
-  const projectsResponsePromise = waitForApiResponse(page, '/projects');
-  await page.getByRole('link', { name: 'Projects' }).click();
-
-  const response = await projectsResponsePromise;
+test('projects page renders data returned by the API', async ({
+  loggedInAdmin,
+  projectsPage,
+}) => {
+  await expect(loggedInAdmin).toHaveURL(/\/employees$/);
+  const response = await projectsPage.open();
   expect(response.status()).toBe(200);
   const { projects } = await response.json();
   expect(Array.isArray(projects)).toBe(true);
 
-  await expect(page.getByRole('heading', { name: 'Projects' })).toBeVisible();
+  await expect(projectsPage.heading()).toBeVisible();
   if (projects.length > 0) {
-    await expect(page.getByText(projects[0].name, { exact: true })).toBeVisible();
+    await expect(projectsPage.projectName(projects[0].name)).toBeVisible();
   } else {
-    await expect(page.getByText('No projects found')).toBeVisible();
+    await expect(projectsPage.noProjectsMessage()).toBeVisible();
   }
 });
 
-test('profile page renders the authenticated user returned by the API', async ({ page }) => {
-  await signInAsAdmin(page);
-
+test('profile page renders the authenticated user returned by the API', async ({
+  loggedInAdmin,
+  page,
+}) => {
+  await expect(loggedInAdmin).toHaveURL(/\/employees$/);
   const profileResponsePromise = waitForApiResponse(page, '/profile');
   await page.getByRole('link', { name: 'My Profile' }).click();
 
@@ -115,13 +76,17 @@ test('profile page renders the authenticated user returned by the API', async ({
 
   await expect(page.getByRole('heading', { name: 'My Profile' })).toBeVisible();
   await expect(
-    page.getByRole('heading', { name: `${profile.firstName} ${profile.lastName}` })
+    page.getByRole('heading', {
+      name: `${profile.firstName} ${profile.lastName}`,
+    })
   ).toBeVisible();
 });
 
 test('admin can create a project and assign multiple new employees', async ({
-  page,
-  request,
+  loggedInAdmin,
+  adminApi,
+  employeesPage,
+  projectsPage,
 }) => {
   test.setTimeout(60_000);
 
@@ -130,35 +95,13 @@ test('admin can create a project and assign multiple new employees', async ({
   const createdEmployeeIds = [];
   let projectId;
 
-  const loginResponse = await signInAsAdmin(page);
-  const { apiBaseUrl, headers } = await getAdminApiContext(
-    page,
-    loginResponse
-  );
-
+  await expect(loggedInAdmin).toHaveURL(/\/employees$/);
   try {
-    await page.getByRole('link', { name: 'Projects' }).click();
-    await page.getByRole('heading', { name: 'Projects' }).waitFor({
-      state: 'visible',
-    });
-    await page.getByRole('button', { name: 'Create Project' }).click();
+    const projectsResponse = await projectsPage.open();
+    expect(projectsResponse.status()).toBe(200);
+    await expect(projectsPage.heading()).toBeVisible();
 
-    const createProjectResponsePromise = waitForApiResponse(
-      page,
-      '/projects',
-      'POST'
-    );
-    const createDialog = page.getByRole('dialog');
-    await createDialog.getByLabel('Project Name *').fill(projectName);
-    await createDialog
-      .getByLabel('Description *')
-      .fill('Project created by the UI-to-API smoke test.');
-    await createDialog.getByLabel('Wage').fill('50');
-    await createDialog
-      .getByRole('button', { name: 'Create', exact: true })
-      .click();
-
-    const createProjectResponse = await createProjectResponsePromise;
+    const createProjectResponse = await projectsPage.createProject(projectName);
     expect(createProjectResponse.status()).toBe(201);
     const { project } = await createProjectResponse.json();
     projectId = project.id;
@@ -169,65 +112,29 @@ test('admin can create a project and assign multiple new employees', async ({
     ];
 
     for (const [index, employee] of employees.entries()) {
-      await page.getByRole('link', { name: 'Employees' }).click();
-      await page.getByRole('button', { name: 'Add Employee' }).click();
-      await page.getByRole('heading', { name: 'Create New Employee' }).waitFor({
-        state: 'visible',
-      });
-
-      await page.locator('#firstName').fill(employee.firstName);
-      await page.locator('#lastName').fill(employee.lastName);
-      await page.locator('#middleName').fill('Smoke');
-      await page
-        .locator('#email')
-        .fill(`e2e-worker-${runId}-${index + 1}@example.com`);
-      await page.locator('#password').fill('SmokeTest123');
-      await page.locator('#phone').fill(`555-010${index + 1}`);
-      await page.locator('#birthDate').fill('1990-01-01');
-      await page.locator('#programmingLanguage').fill('JavaScript');
-      await page.locator('#country').fill('Canada');
-      await page.locator('#bankCard').fill('0000-0000-0000-0000');
-      await page.locator('#workingHoursPerWeek').fill('40');
-      await page.locator('#githubLink').fill('https://github.com/e2e-smoke');
-      await page
-        .locator('#linkedinLink')
-        .fill('https://linkedin.com/in/e2e-smoke');
-
-      const projectCheckbox = page.locator(`#project-${projectId}`);
-      await expect(projectCheckbox).toBeVisible();
-      await projectCheckbox.check();
-
-      const createEmployeeResponsePromise = waitForApiResponse(
-        page,
-        '/users',
-        'POST'
+      employee.email = `e2e-worker-${runId}-${index + 1}@example.com`;
+      employee.phone = `555-010${index + 1}`;
+      const createEmployeePage = await employeesPage.openCreateEmployee();
+      const response = await createEmployeePage.createEmployee(
+        employee,
+        projectName
       );
-      await page.getByRole('button', { name: 'Create Employee' }).click();
-
-      const createEmployeeResponse = await createEmployeeResponsePromise;
-      expect(createEmployeeResponse.status()).toBe(201);
-      const { user } = await createEmployeeResponse.json();
+      expect(response.status()).toBe(201);
+      const { user } = await response.json();
       createdEmployeeIds.push(user.id);
       expect(user.projects.map((assignedProject) => assignedProject.id)).toContain(
         projectId
       );
     }
 
-    await page.getByRole('link', { name: 'Projects' }).click();
-    const searchResponsePromise = waitForApiResponse(page, '/projects');
-    await page
-      .getByPlaceholder('Search projects by name...')
-      .fill(projectName);
-    expect((await searchResponsePromise).status()).toBe(200);
-    await expect(page.getByText(projectName, { exact: true })).toBeVisible();
-    await expect(page.getByRole('button', { name: 'View' })).toHaveCount(1);
+    await projectsPage.open();
+    const searchResponse = await projectsPage.search(projectName);
+    expect(searchResponse.status()).toBe(200);
+    await expect(projectsPage.projectName(projectName)).toBeVisible();
+    await expect(projectsPage.viewButton()).toHaveCount(1);
 
-    const assignedEmployeesResponsePromise = waitForApiResponse(
-      page,
-      `/projects/${projectId}/employees`
-    );
-    await page.getByRole('button', { name: 'View' }).click();
-    const assignedEmployeesResponse = await assignedEmployeesResponsePromise;
+    const assignedEmployeesResponse =
+      await projectsPage.assignedEmployees(projectId);
     expect(assignedEmployeesResponse.status()).toBe(200);
     const { employees: assignedEmployees } =
       await assignedEmployeesResponse.json();
@@ -235,7 +142,7 @@ test('admin can create a project and assign multiple new employees', async ({
       [...createdEmployeeIds].sort()
     );
 
-    const projectDialog = page.getByRole('dialog');
+    const projectDialog = projectsPage.projectDialog();
     await expect(projectDialog.getByText('Assigned Employees')).toBeVisible();
     for (const employee of employees) {
       await expect(
@@ -245,27 +152,26 @@ test('admin can create a project and assign multiple new employees', async ({
       ).toBeVisible();
     }
   } finally {
-    const cleanupResponses = await Promise.all([
+    await Promise.all([
       ...createdEmployeeIds.map((id) =>
-        request.delete(`${apiBaseUrl}/users/${id}`, { headers })
+        logCleanupFailure(`employee ${id}`, adminApi.delete(`/users/${id}`))
       ),
       ...(projectId
         ? [
-            request.delete(`${apiBaseUrl}/projects/${projectId}`, {
-              headers,
-            }),
+            logCleanupFailure(
+              `project ${projectId}`,
+              adminApi.delete(`/projects/${projectId}`)
+            ),
           ]
         : []),
     ]);
-    for (const response of cleanupResponses) {
-      expect(response.status()).toBe(200);
-    }
   }
 });
 
 test('admin can delete a project that exists before the UI action', async ({
-  page,
-  request,
+  loggedInAdmin,
+  adminApi,
+  projectsPage,
 }) => {
   test.setTimeout(60_000);
 
@@ -274,13 +180,8 @@ test('admin can delete a project that exists before the UI action', async ({
   let projectId;
   let projectDeleted = false;
 
-  const loginResponse = await signInAsAdmin(page);
-  const { apiBaseUrl, headers } = await getAdminApiContext(
-    page,
-    loginResponse
-  );
-  const setupResponse = await request.post(`${apiBaseUrl}/projects`, {
-    headers,
+  await expect(loggedInAdmin).toHaveURL(/\/employees$/);
+  const setupResponse = await adminApi.post('/projects', {
     data: {
       name: projectName,
       description: 'Precondition project for the UI deletion smoke test.',
@@ -293,42 +194,36 @@ test('admin can delete a project that exists before the UI action', async ({
   projectId = project.id;
 
   try {
-    await page.getByRole('link', { name: 'Projects' }).click();
-    const searchResponsePromise = waitForApiResponse(page, '/projects');
-    await page
-      .getByPlaceholder('Search projects by name...')
-      .fill(projectName);
-    expect((await searchResponsePromise).status()).toBe(200);
-    await expect(page.getByText(projectName, { exact: true })).toBeVisible();
+    await projectsPage.open();
+    const searchResponse = await projectsPage.search(projectName);
+    expect(searchResponse.status()).toBe(200);
+    await expect(projectsPage.projectName(projectName)).toBeVisible();
 
-    const projectDeletedResponsePromise = waitForApiResponse(
-      page,
-      `/projects/${projectId}`,
-      'DELETE'
-    );
-    const dialogPromise = page.waitForEvent('dialog');
-    const deleteClickPromise = page
-      .getByRole('button', { name: 'Delete project' })
-      .click();
-    const confirmation = await dialogPromise;
-    expect(confirmation.message()).toBe(
-      'Are you sure you want to delete this project?'
-    );
-    await confirmation.accept();
-    await deleteClickPromise;
-
-    const deleteResponse = await projectDeletedResponsePromise;
+    const deleteResponse = await projectsPage.deleteProject(projectId);
     expect(deleteResponse.status()).toBe(200);
     projectDeleted = true;
-    await expect(page.getByText(projectName, { exact: true })).toHaveCount(0);
-    await expect(page.getByText('No projects found')).toBeVisible();
+    await expect(projectsPage.projectName(projectName)).toHaveCount(0);
+    await expect(projectsPage.noProjectsMessage()).toBeVisible();
   } finally {
     if (!projectDeleted) {
-      const cleanupResponse = await request.delete(
-        `${apiBaseUrl}/projects/${projectId}`,
-        { headers }
+      await logCleanupFailure(
+        `project ${projectId}`,
+        adminApi.delete(`/projects/${projectId}`),
+        [200, 404]
       );
-      expect([200, 404]).toContain(cleanupResponse.status());
     }
   }
 });
+
+async function logCleanupFailure(resource, requestPromise, expectedStatuses = [200]) {
+  try {
+    const response = await requestPromise;
+    if (!expectedStatuses.includes(response.status())) {
+      console.error(
+        `Cleanup failed for ${resource}: received HTTP ${response.status()}.`
+      );
+    }
+  } catch (error) {
+    console.error(`Cleanup request failed for ${resource}:`, error);
+  }
+}

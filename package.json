@@ -10,6 +10,7 @@
     "start": "cross-env NODE_ENV=production node app.js",
     "dev": "cross-env NODE_ENV=development nodemon app.js",
     "test": "cross-env NODE_ENV=test mocha tests/**/*.test.js --exit --timeout 10000",
+    "test:smoke": "cross-env NODE_ENV=test mocha tests/smoke.test.js --exit --timeout 10000",
     "test:report": "cross-env NODE_ENV=test mocha tests/**/*.test.js --exit --timeout 10000 --reporter mochawesome --reporter-options reportDir=test-reports/api,reportFilename=api-report,quiet=true",
     "seed:prod": "cross-env NODE_ENV=production npx sequelize-cli db:seed:all",
     "seed:dev": "cross-env NODE_ENV=development npx sequelize-cli db:seed:all",
